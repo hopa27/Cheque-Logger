@@ -34,6 +34,8 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.lve-root { zoom: 0.8; }
+
 .lve-root ::-webkit-scrollbar { width: 6px; height: 6px; }
 .lve-root ::-webkit-scrollbar-track { background: transparent; }
 .lve-root ::-webkit-scrollbar-thumb { background: #62bda8; border-radius: 6px; }

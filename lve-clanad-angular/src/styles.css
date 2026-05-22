@@ -1,0 +1,379 @@
+/* =========================================================================
+   LVE Component Library — Angular static port
+   Scoped under .lve-root so it can be embedded anywhere.
+   ========================================================================= */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body { background: #f0f0f0; }
+
+.lve-root {
+  /* Color tokens */
+  --color-lve-primary: #006cf4;
+  --color-lve-primary-hover: #003578;
+  --color-lve-navy: #00263e;
+  --color-lve-dark-navy: #002f5c;
+  --color-lve-link: #005a9c;
+  --color-lve-secondary: #04589b;
+  --color-lve-highlight: #05579B;
+  --color-lve-green: #178830;
+  --color-lve-error: #d72714;
+  --color-lve-disabled: #979797;
+  --color-lve-body: #3d3d3d;
+  --color-lve-border: #BBBBBB;
+  --color-lve-disabled-bg: #CCCCCC;
+  --color-lve-disabled-border: #ACACAC;
+  --color-lve-highlight-bg: #05579B;
+  --color-lve-page-bg: #f0f0f0;
+  --color-lve-row-alt: #e7ebec34;
+
+  --font-sans: 'Livvic', sans-serif;
+  --font-body: 'Mulish', sans-serif;
+
+  font-family: var(--font-sans);
+  background: var(--color-lve-page-bg);
+  color: var(--color-lve-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom scrollbar (scoped) */
+.lve-root ::-webkit-scrollbar { width: 6px; height: 6px; }
+.lve-root ::-webkit-scrollbar-track { background: transparent; }
+.lve-root ::-webkit-scrollbar-thumb { background: #62bda8; border-radius: 6px; }
+.lve-root ::-webkit-scrollbar-thumb:hover { background: #4ea896; }
+
+/* -------------------------------------------------------------------------
+   Inputs
+   ------------------------------------------------------------------------- */
+.lve-root .lve-input {
+  display: block;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--color-lve-border);
+  background: #ffffff;
+  padding: 8px 12px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--color-lve-body);
+  outline: none;
+  transition: border-color 120ms ease, padding 0s;
+}
+.lve-root .lve-input:hover:not(:disabled):not([readonly]) {
+  border-color: var(--color-lve-green);
+}
+.lve-root .lve-input:focus:not(:disabled) {
+  border: 3px solid var(--color-lve-green);
+  padding: 6px 10px;
+}
+.lve-root .lve-input:disabled,
+.lve-root .lve-input[readonly] {
+  background: var(--color-lve-disabled-bg);
+  border: 2px solid var(--color-lve-disabled-border);
+  padding: 7px 11px;
+  cursor: not-allowed;
+  color: var(--color-lve-body);
+  opacity: 1;
+}
+.lve-root .lve-input[readonly] { cursor: default; }
+.lve-root .lve-input.text-right { text-align: right; }
+
+/* -------------------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------------------- */
+.lve-root .lve-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 32px;
+  border-radius: 30px;
+  border: 1px solid transparent;
+  background: var(--color-lve-primary);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  white-space: nowrap;
+}
+.lve-root .lve-btn:hover:not(:disabled) { background: var(--color-lve-primary-hover); }
+.lve-root .lve-btn:disabled {
+  background: var(--color-lve-disabled);
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+.lve-root .lve-btn-secondary {
+  background: #ffffff;
+  color: var(--color-lve-secondary);
+  border: 1px solid var(--color-lve-secondary);
+  font-weight: 700;
+}
+.lve-root .lve-btn-secondary:hover:not(:disabled) {
+  background: var(--color-lve-primary-hover);
+  color: #ffffff;
+  border-color: var(--color-lve-primary-hover);
+}
+.lve-root .lve-btn-secondary:disabled {
+  background: #ffffff;
+  color: var(--color-lve-disabled);
+  border-color: var(--color-lve-disabled);
+}
+
+.lve-root .lve-btn-sm {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.lve-root .lve-icon-btn {
+  padding: 0 12px !important;
+}
+
+/* -------------------------------------------------------------------------
+   Panel
+   ------------------------------------------------------------------------- */
+.lve-root .lve-panel {
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e3e6ea;
+  overflow: hidden;
+}
+.lve-root .lve-panel-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #e3e6ea;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-lve-dark-navy);
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lve-root .lve-panel-body {
+  padding: 24px;
+  background: #ffffff;
+}
+
+/* -------------------------------------------------------------------------
+   Data grid
+   ------------------------------------------------------------------------- */
+.lve-root .lve-grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-body);
+  background: #ffffff;
+}
+.lve-root .lve-grid thead th {
+  padding: 24px 5px;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-lve-dark-navy);
+  text-align: left;
+  background: #ffffff;
+  border-top: 3px solid var(--color-lve-secondary);
+  border-bottom: 3px solid var(--color-lve-secondary);
+  white-space: nowrap;
+}
+.lve-root .lve-grid tbody td {
+  padding: 12px 5px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--color-lve-body);
+  white-space: nowrap;
+}
+.lve-root .lve-grid tbody tr:nth-child(even) td { background: var(--color-lve-row-alt); }
+.lve-root .lve-grid tbody tr:hover td,
+.lve-root .lve-grid tbody tr.lve-row-selected td {
+  background: var(--color-lve-highlight);
+  color: #ffffff;
+}
+.lve-root .lve-grid tbody tr.lve-row-empty td {
+  background: #ffffff;
+  color: transparent;
+}
+.lve-root .lve-grid tbody tr.lve-row-empty:hover td {
+  background: #ffffff;
+  color: transparent;
+}
+
+/* -------------------------------------------------------------------------
+   Field label
+   ------------------------------------------------------------------------- */
+.lve-root .lve-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-lve-dark-navy);
+  margin-bottom: 6px;
+}
+
+/* -------------------------------------------------------------------------
+   Layout shell
+   ------------------------------------------------------------------------- */
+.lve-root .lve-header {
+  width: 100%;
+  background: var(--color-lve-navy);
+  color: #ffffff;
+  height: 72px;
+  display: flex;
+  align-items: center;
+}
+.lve-root .lve-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 142px;
+  width: 100%;
+}
+.lve-root .lve-header-title {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  font-weight: 400;
+}
+.lve-root .lve-header-divider {
+  width: 1px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.lve-root .lve-header .lve-btn { margin-left: auto; }
+.lve-root .lve-logo { height: 24px; width: auto; display: block; object-fit: contain; }
+
+.lve-root .lve-main {
+  flex: 1;
+  padding: 32px 142px;
+}
+.lve-root .lve-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.lve-root .lve-footer {
+  width: 100%;
+  background: #ffffff;
+  border-top: 1px solid #e3e6ea;
+  padding: 24px 142px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  bottom: 0;
+  z-index: 40;
+  margin-top: auto;
+}
+.lve-root .lve-footer-text {
+  font-size: 12px;
+  color: var(--color-lve-body);
+  font-family: var(--font-body);
+}
+
+/* -------------------------------------------------------------------------
+   Modal overlay
+   ------------------------------------------------------------------------- */
+.lve-modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 24px;
+}
+.lve-modal-overlay.z-cheque   { z-index: 60; }
+.lve-modal-overlay.z-company  { z-index: 65; }
+.lve-modal-overlay.z-info     { z-index: 70; }
+
+.lve-modal-cheque {
+  width: 1200px;
+  max-width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+}
+.lve-modal-cheque .lve-panel-body {
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* -------------------------------------------------------------------------
+   Helpers used in templates
+   ------------------------------------------------------------------------- */
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.row-end { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grow { flex: 1; min-width: 260px; }
+.scroll-x { overflow-x: auto; }
+.find-row { display: flex; align-items: center; gap: 12px; padding-top: 4px; }
+.company-list {
+  border-radius: 8px;
+  border: 1px solid #e3e6ea;
+  overflow: hidden;
+}
+.company-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-family: var(--font-body);
+  color: var(--color-lve-body);
+  background: #ffffff;
+  border: 0;
+  border-top: 1px solid #e3e6ea;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.company-list button:first-child { border-top: 0; }
+.company-list button:hover { background: var(--color-lve-highlight-bg); color: #ffffff; }
+
+.lve-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-lve-dark-navy);
+  transition: background-color 120ms, color 120ms;
+}
+.lve-close:hover { background: var(--color-lve-error); color: #ffffff; }
+
+.info-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.info-actions .lve-btn { min-width: 120px; }
+.info-message {
+  font-size: 16px;
+  font-family: var(--font-body);
+  color: var(--color-lve-body);
+  margin: 0;
+}
+
+/* Material-icons-style glyphs come from a lightweight inline icon component;
+   no external icon font is required. */
+.icon-glyph { display: inline-block; line-height: 0; }

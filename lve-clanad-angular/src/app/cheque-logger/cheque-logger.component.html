@@ -1,0 +1,224 @@
+<ng-container *ngIf="open">
+  <!-- ===== Cheque Logger ===== -->
+  <div class="lve-modal-overlay z-cheque lve-root">
+    <div class="lve-panel lve-modal-cheque">
+      <div class="lve-panel-header">
+        <span>Cheque Logger</span>
+        <button type="button" class="lve-close" title="Close" (click)="close()">
+          <app-icon name="close" [size]="20"></app-icon>
+        </button>
+      </div>
+
+      <div class="lve-panel-body">
+        <!-- Top action row -->
+        <div class="row">
+          <input
+            class="lve-input"
+            [style.width.px]="140"
+            value="225810"
+            title="Policy No"
+            readonly
+          />
+          <button
+            type="button"
+            class="lve-btn lve-btn-secondary lve-btn-sm lve-icon-btn"
+            title="Add Cheque"
+            [disabled]="creating"
+            (click)="startNew()"
+          >
+            <app-icon name="add_circle"></app-icon>
+          </button>
+          <button
+            type="button"
+            class="lve-btn lve-btn-secondary lve-btn-sm lve-icon-btn"
+            title="Post Cheque"
+            [disabled]="!creating"
+            (click)="postCheque()"
+          >
+            <app-icon name="publish"></app-icon>
+          </button>
+          <button
+            type="button"
+            class="lve-btn lve-btn-secondary lve-btn-sm lve-icon-btn"
+            title="Cancel"
+            [disabled]="!creating"
+            (click)="cancelNew()"
+          >
+            <app-icon name="cancel"></app-icon>
+          </button>
+          <button
+            type="button"
+            class="lve-btn lve-btn-secondary lve-btn-sm lve-icon-btn"
+            title="Delete"
+            [disabled]="creating || selected === null"
+            (click)="askDelete()"
+          >
+            <app-icon name="delete"></app-icon>
+          </button>
+          <button
+            type="button"
+            class="lve-btn lve-btn-secondary lve-btn-sm lve-icon-btn"
+            title="Change Company"
+            (click)="openCompany()"
+          >
+            <app-icon name="lightbulb"></app-icon>
+          </button>
+          <button
+            type="button"
+            class="lve-btn lve-btn-secondary lve-btn-sm lve-icon-btn"
+            title="Open"
+          >
+            <app-icon name="folder_open"></app-icon>
+          </button>
+          <input
+            class="lve-input grow"
+            [value]="companyName"
+            title="Company"
+            readonly
+          />
+        </div>
+
+        <!-- Header fields row -->
+        <div class="row-end">
+          <div>
+            <label class="lve-label">Cheque No</label>
+            <input
+              class="lve-input"
+              [style.width.px]="140"
+              [readonly]="!creating"
+              [(ngModel)]="draftChequeNo"
+            />
+          </div>
+          <div>
+            <label class="lve-label">Date</label>
+            <input class="lve-input" [style.width.px]="140" [value]="postedDate" disabled />
+          </div>
+          <div>
+            <label class="lve-label">Amount</label>
+            <input class="lve-input text-right" [style.width.px]="160" [value]="postedAmount" disabled />
+          </div>
+          <div class="grow">
+            <label class="lve-label">Transfer Company</label>
+            <input class="lve-input" style="width: 100%" [value]="postedCompany" disabled />
+          </div>
+        </div>
+
+        <!-- Data grid -->
+        <div class="scroll-x">
+          <table class="lve-grid">
+            <thead>
+              <tr>
+                <th
+                  *ngFor="let c of cols; trackBy: trackByCol"
+                  [style.width]="c.width"
+                  [style.text-align]="c.align ?? 'left'"
+                >
+                  {{ c.label }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="let row of cheques; let i = index; trackBy: trackByCheque"
+                [class.lve-row-selected]="selected === i"
+                style="cursor: pointer"
+                (click)="selectRow(i)"
+              >
+                <td
+                  *ngFor="let c of cols; trackBy: trackByCol"
+                  [style.text-align]="c.align ?? 'left'"
+                >
+                  {{ cellValue(row, c.key) }}
+                </td>
+              </tr>
+              <tr
+                *ngFor="let _ of fillerRows; let i = index; trackBy: trackByIndex"
+                class="lve-row-empty"
+              >
+                <td *ngFor="let c of cols; trackBy: trackByCol">&nbsp;</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Find row -->
+        <div class="find-row">
+          <input
+            class="lve-input"
+            [style.width.px]="220"
+            placeholder="Cheque No"
+            [(ngModel)]="findValue"
+          />
+          <button
+            type="button"
+            class="lve-btn lve-btn-secondary lve-btn-sm"
+            title="Find Cheque"
+            (click)="runFind()"
+          >
+            <app-icon name="search"></app-icon>
+            <span>Find Cheque</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Change Company ===== -->
+  <div *ngIf="companyOpen" class="lve-modal-overlay z-company lve-root">
+    <div class="lve-panel" style="width: 560px; max-width: 100%;">
+      <div class="lve-panel-header">
+        <span>Change Company</span>
+        <button type="button" class="lve-close" title="Close" (click)="companyOpen = false">
+          <app-icon name="close" [size]="20"></app-icon>
+        </button>
+      </div>
+      <div class="lve-panel-body col">
+        <p class="info-message">Select the company this cheque should be assigned to:</p>
+        <div class="company-list">
+          <button *ngFor="let c of companies" type="button" (click)="selectCompany(c)">
+            {{ c }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Confirm delete ===== -->
+  <div *ngIf="confirmDelete" class="lve-modal-overlay z-info lve-root">
+    <div class="lve-panel" style="width: 460px; max-width: 100%;">
+      <div class="lve-panel-header">
+        <span>Information</span>
+        <button type="button" class="lve-close" title="Close" (click)="cancelConfirm()">
+          <app-icon name="close" [size]="20"></app-icon>
+        </button>
+      </div>
+      <div class="lve-panel-body col">
+        <p class="info-message">
+          Remove this Cheque {{ confirmDelete.chequeNo }} from the Log?
+        </p>
+        <div class="info-actions">
+          <button type="button" class="lve-btn lve-btn-sm" (click)="performDelete()">Yes</button>
+          <button type="button" class="lve-btn lve-btn-secondary lve-btn-sm" (click)="cancelConfirm()">No</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Info dialog ===== -->
+  <div *ngIf="infoMessage !== null" class="lve-modal-overlay z-info lve-root">
+    <div class="lve-panel" style="width: 480px; max-width: 100%;">
+      <div class="lve-panel-header">
+        <span>Information</span>
+        <button type="button" class="lve-close" title="Close" (click)="dismissInfo()">
+          <app-icon name="close" [size]="20"></app-icon>
+        </button>
+      </div>
+      <div class="lve-panel-body col">
+        <p class="info-message">{{ infoMessage }}</p>
+        <div class="info-actions">
+          <button type="button" class="lve-btn lve-btn-sm" (click)="dismissInfo()">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>

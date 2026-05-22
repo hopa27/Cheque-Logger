@@ -444,7 +444,7 @@ function ChequeLoggerModal({ open, onClose }: { open: boolean; onClose: () => vo
 
 export function Toolbar() {
   const [editing, setEditing] = useState(false);
-  const [logOpen, setLogOpen] = useState(true);
+  const [logOpen, setLogOpen] = useState(false);
 
   const buttons: { label: string; primary?: boolean; toggle?: boolean; onClick?: () => void; disabled?: boolean }[] = [
     { label: "New App" },

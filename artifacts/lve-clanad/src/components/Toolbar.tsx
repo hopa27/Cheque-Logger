@@ -479,8 +479,8 @@ function ChequeLoggerModal({ open, onClose }: { open: boolean; onClose: () => vo
   ];
 
   return (
-    <>
-      <div className="lve-panel w-full max-w-[1200px] flex flex-col">
+    <div className="lve-root fixed inset-0 z-[60] flex items-center justify-center p-6 bg-black/20">
+      <div className="lve-panel w-[1200px] max-w-full max-h-[92vh] flex flex-col">
         <div className="lve-panel-header">
           <span>Cheque Logger</span>
           <PanelCloseButton onClose={onClose} />
@@ -611,7 +611,7 @@ function ChequeLoggerModal({ open, onClose }: { open: boolean; onClose: () => vo
         message={info ?? ""}
         onOk={() => setInfo(null)}
       />
-    </>
+    </div>
   );
 }
 

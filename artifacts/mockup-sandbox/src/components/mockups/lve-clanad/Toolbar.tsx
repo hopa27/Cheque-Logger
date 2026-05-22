@@ -431,23 +431,24 @@ function Header() {
       className="w-full flex items-center"
       style={{ background: "var(--color-lve-navy)", color: "#ffffff", height: 72 }}
     >
-      <div className="flex items-center gap-6 px-[142px]">
+      <div className="flex items-center gap-6 px-[142px] w-full">
         <img
           src="/__mockup/images/lv-logo.png"
           alt="LV="
           className="w-auto block"
           style={{ height: 24, objectFit: "contain" }}
         />
+        <div className="w-px h-8 bg-white/30" />
+        <div className="text-[30px] font-normal" style={{ fontFamily: "var(--font-sans)" }}>
+          Client Annuity Administration System
+        </div>
         <button
           type="button"
-          className="lve-btn-ghost inline-flex items-center gap-2 text-white text-[14px] px-3 py-1 rounded-full hover:bg-white/10"
-          style={{ fontFamily: "var(--font-sans)" }}
+          className="lve-btn lve-btn-sm ml-auto"
         >
           <MdLogout size={16} />
           <span>Logout</span>
         </button>
-        <div className="w-px h-8 bg-white/30" />
-        <div className="text-[30px] font-normal" style={{ fontFamily: "var(--font-sans)" }}>Client Annuity Administration System</div>
       </div>
     </header>
   );

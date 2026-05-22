@@ -447,9 +447,7 @@ function Header() {
           <span>Logout</span>
         </button>
         <div className="w-px h-8 bg-white/30" />
-        <div className="text-[18px] font-semibold" style={{ fontFamily: "var(--font-sans)" }}>
-          CLANAD — Policy Workspace
-        </div>
+        <div className="text-[30px] font-normal" style={{ fontFamily: "var(--font-sans)" }}>Client Annuity Administration System</div>
       </div>
     </header>
   );

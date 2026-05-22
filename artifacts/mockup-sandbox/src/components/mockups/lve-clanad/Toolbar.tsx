@@ -463,19 +463,20 @@ export function Toolbar() {
   return (
     <div className="lve-root min-h-screen w-full" style={{ background: "var(--lve-bg)" }}>
       <header
-        className="w-full px-6 py-3 flex items-center justify-between"
-        style={{ background: "var(--lve-header-bg)", color: "#ffffff" }}
+        className="w-full px-6 py-3 flex items-center justify-between border-b"
+        style={{ background: "var(--lve-header-bg)", color: "var(--lve-accent)", borderColor: "#d4dcd6" }}
       >
         <div className="flex items-center gap-3">
-          <div
-            className="lve-livvic font-bold text-[18px] tracking-wide px-2 py-1 rounded-[3px]"
-            style={{ background: "#d72714" }}
-          >
-            LV=
+          <div className="lve-livvic font-bold text-[22px] tracking-tight flex items-baseline" style={{ color: "#1a1a1a" }}>
+            <span>LV</span>
+            <span style={{ color: "var(--lve-primary)" }}>=</span>
           </div>
-          <div className="lve-livvic font-semibold text-[14px] tracking-wide">CLANAD</div>
+          <div className="w-px h-6" style={{ background: "#d4dcd6" }} />
+          <div className="lve-livvic font-semibold text-[14px] tracking-wide" style={{ color: "var(--lve-accent)" }}>
+            CLANAD
+          </div>
         </div>
-        <div className="text-[12px] opacity-80">Policy 225810 · JSMITH</div>
+        <div className="text-[12px]" style={{ color: "#5a6b60" }}>Policy 225810 · JSMITH</div>
       </header>
 
       <main className="px-6 py-6">

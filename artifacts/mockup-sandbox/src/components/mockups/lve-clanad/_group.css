@@ -1,18 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Livvic:wght@400;500;600;700&family=Mulish:wght@400;500;600;700&display=swap');
 
 .lve-root {
-  --lve-primary: #006cf4;
-  --lve-hover: #003578;
-  --lve-navy: #00263e;
-  --lve-dark-navy: #002f5c;
+  --lve-primary: #00b140;       /* LV= signature green */
+  --lve-primary-dark: #00833d;
+  --lve-hover: #006837;         /* darker green for hover / row selection */
+  --lve-accent: #003c1e;        /* deep forest for headers */
   --lve-error: #d72714;
-  --lve-label: #0d2c41;
+  --lve-label: #1a1a1a;
   --lve-body: #3d3d3d;
-  --lve-border: #c7d0d8;
-  --lve-bg: #f3f5f7;
-  --lve-header-bg: #002f5c;
-  --lve-grid-head: #00263e;
-  --lve-grid-row-alt: #f6f8fa;
+  --lve-border: #d4dcd6;
+  --lve-bg: #f1f5f2;            /* faintly green-tinted surface */
+  --lve-header-bg: #ffffff;     /* top app bar is white */
+  --lve-panel-header-bg: #00833d; /* panel headers carry the green */
+  --lve-grid-head: #006837;
+  --lve-grid-row-alt: #f4f8f5;
   font-family: 'Mulish', system-ui, sans-serif;
   color: var(--lve-body);
 }
@@ -28,7 +29,7 @@
 }
 
 .lve-root .lve-panel-header {
-  background: var(--lve-header-bg);
+  background: var(--lve-panel-header-bg);
   color: #ffffff;
   padding: 8px 14px;
   font-family: 'Livvic', system-ui, sans-serif;
@@ -37,7 +38,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #001e3d;
+  border-bottom: 1px solid #00682f;
 }
 
 .lve-root .lve-panel-body {
@@ -59,7 +60,7 @@
 }
 .lve-root .lve-input:focus {
   border-color: var(--lve-primary);
-  box-shadow: 0 0 0 2px rgba(0, 108, 244, 0.18);
+  box-shadow: 0 0 0 2px rgba(0, 177, 64, 0.22);
 }
 .lve-root .lve-input:disabled {
   background: #eef1f4;
@@ -89,19 +90,19 @@
   border-color: var(--lve-hover);
 }
 .lve-root .lve-btn:active:not(:disabled) {
-  background: var(--lve-navy);
-  border-color: var(--lve-navy);
+  background: var(--lve-hover);
+  border-color: var(--lve-hover);
 }
 
 .lve-root .lve-btn-secondary {
   background: #ffffff;
-  color: var(--lve-navy);
-  border-color: #b9c4cf;
+  color: var(--lve-accent);
+  border-color: #c4d0c7;
 }
 .lve-root .lve-btn-secondary:hover:not(:disabled) {
-  background: var(--lve-hover);
+  background: var(--lve-primary);
   color: #ffffff;
-  border-color: var(--lve-hover);
+  border-color: var(--lve-primary);
 }
 
 .lve-root .lve-btn-sm {
@@ -128,7 +129,7 @@
   letter-spacing: 0.4px;
   text-align: left;
   padding: 6px 8px;
-  border-right: 1px solid #001a30;
+  border-right: 1px solid #004a26;
   white-space: nowrap;
 }
 .lve-root .lve-grid thead th:last-child { border-right: none; }

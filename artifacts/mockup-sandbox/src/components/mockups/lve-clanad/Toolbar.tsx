@@ -496,65 +496,55 @@ export function Toolbar() {
       <Header />
 
       <main className="flex-1 px-[142px] py-8">
-        <div className="lve-panel">
-          <div className="lve-panel-header">
-            <span>Policy 225810 — Mr A Sample</span>
-            <span className="text-[14px] font-normal" style={{ color: editing ? "var(--color-lve-error)" : "var(--color-lve-link)", fontFamily: "var(--font-body)" }}>
-              {editing ? "Edit Mode" : "View Mode"}
-            </span>
-          </div>
-          <div className="lve-panel-body">
-            <div className="flex flex-wrap items-center gap-2 mb-6">
-              {buttons.map((b) => (
-                <button
-                  key={b.label}
-                  type="button"
-                  title={b.label}
-                  disabled={b.disabled}
-                  onClick={b.onClick}
-                  className="lve-btn lve-btn-secondary lve-btn-sm"
-                >
-                  <span>{b.label}</span>
-                </button>
-              ))}
-              <button
-                type="button"
-                title="Log"
-                onClick={() => setLogOpen(true)}
-                className="lve-btn lve-btn-secondary lve-btn-sm"
-              >
-                <MdHistory size={18} />
-                <span>Log</span>
-              </button>
-              {trailing.map((b) => (
-                <button
-                  key={b.label}
-                  type="button"
-                  title={b.label}
-                  disabled={b.disabled}
-                  className="lve-btn lve-btn-secondary lve-btn-sm"
-                >
-                  <span>{b.label}</span>
-                </button>
-              ))}
-            </div>
+        <div className="flex flex-wrap items-center gap-2 mb-8">
+          {buttons.map((b) => (
+            <button
+              key={b.label}
+              type="button"
+              title={b.label}
+              disabled={b.disabled}
+              onClick={b.onClick}
+              className="lve-btn lve-btn-secondary lve-btn-sm"
+            >
+              <span>{b.label}</span>
+            </button>
+          ))}
+          <button
+            type="button"
+            title="Log"
+            onClick={() => setLogOpen(true)}
+            className="lve-btn lve-btn-secondary lve-btn-sm"
+          >
+            <MdHistory size={18} />
+            <span>Log</span>
+          </button>
+          {trailing.map((b) => (
+            <button
+              key={b.label}
+              type="button"
+              title={b.label}
+              disabled={b.disabled}
+              className="lve-btn lve-btn-secondary lve-btn-sm"
+            >
+              <span>{b.label}</span>
+            </button>
+          ))}
+        </div>
 
-            <div className="grid grid-cols-3 gap-x-6 gap-y-5">
-              {[
-                { l: "Policy No", v: "225810" },
-                { l: "Policyholder", v: "Mr A Sample" },
-                { l: "Status", v: "In Force" },
-                { l: "Plan", v: "LV= Flexible Guarantee Bond" },
-                { l: "Premium", v: "£250.00 monthly" },
-                { l: "Inception", v: "01/03/2018" },
-              ].map((f) => (
-                <div key={f.l}>
-                  <label className="lve-label">{f.l}</label>
-                  <input className="lve-input w-full" value={f.v} disabled />
-                </div>
-              ))}
+        <div className="grid grid-cols-3 gap-x-6 gap-y-5">
+          {[
+            { l: "Policy No", v: "225810" },
+            { l: "Policyholder", v: "Mr A Sample" },
+            { l: "Status", v: "In Force" },
+            { l: "Plan", v: "LV= Flexible Guarantee Bond" },
+            { l: "Premium", v: "£250.00 monthly" },
+            { l: "Inception", v: "01/03/2018" },
+          ].map((f) => (
+            <div key={f.l}>
+              <label className="lve-label">{f.l}</label>
+              <input className="lve-input w-full" value={f.v} disabled />
             </div>
-          </div>
+          ))}
         </div>
 
         <ChequeLoggerModal open={logOpen} onClose={() => setLogOpen(false)} />

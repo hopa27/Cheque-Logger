@@ -435,8 +435,8 @@ function Header() {
         <img
           src="/__mockup/images/lv-logo.png"
           alt="LV="
-          className="h-10 w-auto block"
-          style={{ objectFit: "contain" }}
+          className="w-auto block"
+          style={{ height: 24, objectFit: "contain" }}
         />
         <button
           type="button"
@@ -462,8 +462,8 @@ function Footer() {
       <img
         src="/__mockup/images/lv-logo.png"
         alt="LV="
-        className="h-8 w-auto block"
-        style={{ objectFit: "contain" }}
+        className="w-auto block"
+        style={{ height: 24, objectFit: "contain" }}
       />
       <div className="text-[12px]" style={{ color: "var(--color-lve-body)", fontFamily: "var(--font-body)" }}>
         Liverpool Victoria Financial Services Limited · County Gates, Bournemouth BH1 2NF

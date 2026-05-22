@@ -531,22 +531,6 @@ export function Toolbar() {
           ))}
         </div>
 
-        <div className="grid grid-cols-3 gap-x-6 gap-y-5">
-          {[
-            { l: "Policy No", v: "225810" },
-            { l: "Policyholder", v: "Mr A Sample" },
-            { l: "Status", v: "In Force" },
-            { l: "Plan", v: "LV= Flexible Guarantee Bond" },
-            { l: "Premium", v: "£250.00 monthly" },
-            { l: "Inception", v: "01/03/2018" },
-          ].map((f) => (
-            <div key={f.l}>
-              <label className="lve-label">{f.l}</label>
-              <input className="lve-input w-full" value={f.v} disabled />
-            </div>
-          ))}
-        </div>
-
         <ChequeLoggerModal open={logOpen} onClose={() => setLogOpen(false)} />
       </main>
 

@@ -488,7 +488,7 @@ export function Toolbar() {
   ];
 
   return (
-    <div className="lve-root min-h-screen flex flex-col">
+    <div className="lve-root flex flex-col" style={{ minHeight: "125vh" }}>
       <Header />
 
       <main className="flex-1 px-[142px] py-8">

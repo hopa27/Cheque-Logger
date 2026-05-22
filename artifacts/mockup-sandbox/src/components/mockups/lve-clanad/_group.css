@@ -1,153 +1,286 @@
-@import url('https://fonts.googleapis.com/css2?family=Livvic:wght@400;500;600;700&family=Mulish:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Livvic:wght@400;500;600;700&family=Mulish:wght@300;400;500;600;700&display=swap');
+
+/* LVE Component Library — scoped to .lve-root so it never leaks
+   into unrelated mockups in the sandbox. */
 
 .lve-root {
-  --lve-primary: #00b140;       /* LV= signature green */
-  --lve-primary-dark: #00833d;
-  --lve-hover: #006837;         /* darker green for hover / row selection */
-  --lve-accent: #003c1e;        /* deep forest for headers */
-  --lve-error: #d72714;
-  --lve-label: #1a1a1a;
-  --lve-body: #3d3d3d;
-  --lve-border: #d4dcd6;
-  --lve-bg: #f1f5f2;            /* faintly green-tinted surface */
-  --lve-header-bg: #ffffff;     /* top app bar is white */
-  --lve-panel-header-bg: #00833d; /* panel headers carry the green */
-  --lve-grid-head: #006837;
-  --lve-grid-row-alt: #f4f8f5;
-  font-family: 'Mulish', system-ui, sans-serif;
-  color: var(--lve-body);
+  /* Color tokens */
+  --color-lve-primary: #006cf4;
+  --color-lve-primary-hover: #003578;
+  --color-lve-navy: #00263e;
+  --color-lve-dark-navy: #002f5c;
+  --color-lve-link: #005a9c;
+  --color-lve-secondary: #04589b;
+  --color-lve-highlight: #05579B;
+  --color-lve-green: #178830;
+  --color-lve-error: #d72714;
+  --color-lve-disabled: #979797;
+  --color-lve-body: #3d3d3d;
+  --color-lve-border: #BBBBBB;
+  --color-lve-disabled-bg: #CCCCCC;
+  --color-lve-disabled-border: #ACACAC;
+  --color-lve-tab-inactive-bg: #eaf5f8;
+  --color-lve-tab-active-text: #4a4a49;
+  --color-lve-tab-inactive-text: #0d2c41;
+  --color-lve-weekday-bg: #eef4f8;
+  --color-lve-page-bg: #f0f0f0;
+  --color-lve-row-alt: #e7ebec34;
+
+  --font-sans: 'Livvic', sans-serif;
+  --font-body: 'Mulish', sans-serif;
+
+  font-family: var(--font-sans);
+  background: var(--color-lve-page-bg);
+  color: var(--color-lve-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.lve-root .lve-livvic { font-family: 'Livvic', system-ui, sans-serif; }
+/* App-level 0.8 zoom — scoped to the LVE root so the rest of the sandbox is untouched. */
+.lve-root { zoom: 0.8; }
 
-.lve-root .lve-panel {
-  background: #ffffff;
-  border: 1px solid var(--lve-border);
-  border-radius: 6px;
-  box-shadow: 0 12px 32px rgba(0, 38, 62, 0.18);
-  overflow: hidden;
+/* Custom scrollbar (scoped) */
+.lve-root ::-webkit-scrollbar { width: 6px; height: 6px; }
+.lve-root ::-webkit-scrollbar-track { background: transparent; }
+.lve-root ::-webkit-scrollbar-thumb { background: #62bda8; border-radius: 6px; }
+.lve-root ::-webkit-scrollbar-thumb:hover { background: #4ea896; }
+
+/* Hatched background utility */
+.lve-root .hatch-outside {
+  background-image: repeating-linear-gradient(
+    45deg,
+    #e7ebec 0,
+    #e7ebec 5px,
+    transparent 5px,
+    transparent 10px
+  );
 }
 
-.lve-root .lve-panel-header {
-  background: var(--lve-panel-header-bg);
-  color: #ffffff;
-  padding: 8px 14px;
-  font-family: 'Livvic', system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #00682f;
-}
-
-.lve-root .lve-panel-body {
-  padding: 14px 16px;
-  background: #ffffff;
-}
+/* ------------------------------------------------------------------ */
+/* Inputs                                                              */
+/* ------------------------------------------------------------------ */
 
 .lve-root .lve-input {
-  border: 1px solid var(--lve-border);
+  display: block;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--color-lve-border);
   background: #ffffff;
-  border-radius: 3px;
-  padding: 0 8px;
-  height: 36px;
-  font-family: 'Mulish', system-ui, sans-serif;
-  font-size: 14px;
-  color: var(--lve-body);
+  padding: 8px 12px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--color-lve-body);
   outline: none;
-  transition: border-color 120ms ease, box-shadow 120ms ease;
+  transition: border-color 120ms ease, padding 0s;
 }
-.lve-root .lve-input:focus {
-  border-color: var(--lve-primary);
-  box-shadow: 0 0 0 2px rgba(0, 177, 64, 0.22);
+.lve-root .lve-input:hover:not(:disabled):not([data-disabled="true"]):not([readonly]) {
+  border-color: var(--color-lve-green);
 }
-.lve-root .lve-input:disabled {
-  background: #eef1f4;
-  color: #4a5763;
+.lve-root .lve-input:focus:not(:disabled):not([data-disabled="true"]) {
+  border: 3px solid var(--color-lve-green);
+  padding: 6px 10px;
+}
+.lve-root .lve-input:disabled,
+.lve-root .lve-input[data-disabled="true"] {
+  background: var(--color-lve-disabled-bg);
+  border: 2px solid var(--color-lve-disabled-border);
+  padding: 7px 11px;
   cursor: not-allowed;
+  color: var(--color-lve-body);
+  opacity: 1;
 }
+.lve-root .lve-input[data-error="true"],
+.lve-root .lve-input[data-error="true"]::placeholder {
+  border-color: var(--color-lve-error);
+  color: var(--color-lve-error);
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons                                                             */
+/* ------------------------------------------------------------------ */
 
 .lve-root .lve-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: var(--lve-primary);
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 32px;
+  border-radius: 30px;
+  border: 1px solid transparent;
+  background: var(--color-lve-primary);
   color: #ffffff;
-  border: 1px solid var(--lve-primary);
-  border-radius: 3px;
-  height: 36px;
-  padding: 0 14px;
-  font-family: 'Livvic', system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 0.2px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
   cursor: pointer;
-  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  white-space: nowrap;
 }
 .lve-root .lve-btn:hover:not(:disabled) {
-  background: var(--lve-hover);
-  border-color: var(--lve-hover);
+  background: var(--color-lve-primary-hover);
 }
-.lve-root .lve-btn:active:not(:disabled) {
-  background: var(--lve-hover);
-  border-color: var(--lve-hover);
+.lve-root .lve-btn:disabled {
+  background: var(--color-lve-disabled);
+  color: #ffffff;
+  opacity: 1;
+  cursor: not-allowed;
 }
 
 .lve-root .lve-btn-secondary {
   background: #ffffff;
-  color: var(--lve-accent);
-  border-color: #c4d0c7;
+  color: var(--color-lve-secondary);
+  border: 1px solid var(--color-lve-secondary);
+  font-weight: 700;
 }
 .lve-root .lve-btn-secondary:hover:not(:disabled) {
-  background: var(--lve-primary);
+  background: var(--color-lve-primary-hover);
   color: #ffffff;
-  border-color: var(--lve-primary);
+  border-color: var(--color-lve-primary-hover);
+}
+.lve-root .lve-btn-secondary:disabled {
+  background: #ffffff;
+  color: var(--color-lve-disabled);
+  border-color: var(--color-lve-disabled);
+}
+
+.lve-root .lve-btn-ghost {
+  background: transparent;
+  color: var(--color-lve-body);
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+.lve-root .lve-btn-ghost:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--color-lve-body);
 }
 
 .lve-root .lve-btn-sm {
-  height: 30px;
-  padding: 0 10px;
-  font-size: 12px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
 }
 
-.lve-root .lve-grid {
-  border-collapse: separate;
-  border-spacing: 0;
-  font-family: 'Mulish', system-ui, sans-serif;
+/* ------------------------------------------------------------------ */
+/* Tabs                                                                */
+/* ------------------------------------------------------------------ */
+
+.lve-root .lve-tab {
+  min-width: 180px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  padding: 16px 32px;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  background: var(--color-lve-tab-inactive-bg);
+  color: var(--color-lve-tab-inactive-text);
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+}
+.lve-root .lve-tab.active,
+.lve-root .lve-tab[data-state="active"] {
   background: #ffffff;
-  border: 1px solid var(--lve-border);
-  border-radius: 3px;
+  color: var(--color-lve-tab-active-text);
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* ------------------------------------------------------------------ */
+/* Panel                                                               */
+/* ------------------------------------------------------------------ */
+
+.lve-root .lve-panel {
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e3e6ea;
   overflow: hidden;
 }
-.lve-root .lve-grid thead th {
-  background: var(--lve-grid-head);
-  color: #ffffff;
-  font-family: 'Livvic', system-ui, sans-serif;
+.lve-root .lve-panel-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #e3e6ea;
+  font-family: var(--font-sans);
+  font-size: 18px;
   font-weight: 600;
-  font-size: 11px;
-  letter-spacing: 0.4px;
+  color: var(--color-lve-dark-navy);
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lve-root .lve-panel-body {
+  padding: 24px;
+  background: #ffffff;
+}
+
+/* ------------------------------------------------------------------ */
+/* Data grid                                                           */
+/* ------------------------------------------------------------------ */
+
+.lve-root .lve-grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-body);
+  background: #ffffff;
+}
+.lve-root .lve-grid thead th {
+  padding: 24px 5px;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-lve-dark-navy);
   text-align: left;
-  padding: 6px 8px;
-  border-right: 1px solid #004a26;
+  background: #ffffff;
+  border-top: 3px solid var(--color-lve-secondary);
+  border-bottom: 3px solid var(--color-lve-secondary);
   white-space: nowrap;
 }
-.lve-root .lve-grid thead th:last-child { border-right: none; }
 .lve-root .lve-grid tbody td {
-  padding: 5px 8px;
-  border-bottom: 1px solid #e6ebf0;
-  border-right: 1px solid #eef2f5;
-  font-size: 12px;
-  color: var(--lve-body);
+  padding: 12px 5px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--color-lve-body);
   white-space: nowrap;
 }
-.lve-root .lve-grid tbody td:last-child { border-right: none; }
-.lve-root .lve-grid tbody tr:nth-child(even) td { background: var(--lve-grid-row-alt); }
+.lve-root .lve-grid tbody tr:nth-child(even) td {
+  background: var(--color-lve-row-alt);
+}
+.lve-root .lve-grid tbody tr:hover td,
 .lve-root .lve-grid tbody tr.lve-row-selected td {
-  background: var(--lve-hover) !important;
-  color: #ffffff !important;
+  background: var(--color-lve-highlight);
+  color: #ffffff;
+}
+.lve-root .lve-grid tbody tr:hover td a,
+.lve-root .lve-grid tbody tr.lve-row-selected td a {
+  color: #ffffff;
 }
 .lve-root .lve-grid tbody tr.lve-row-empty td {
-  background: #fbfcfd;
+  background: #ffffff;
   color: transparent;
+}
+.lve-root .lve-grid tbody tr.lve-row-empty:hover td {
+  background: #ffffff;
+  color: transparent;
+}
+.lve-root .lve-grid a {
+  color: var(--color-lve-link);
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------ */
+/* Field label                                                         */
+/* ------------------------------------------------------------------ */
+
+.lve-root .lve-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-lve-dark-navy);
+  margin-bottom: 6px;
 }

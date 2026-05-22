@@ -9,6 +9,7 @@ import {
   MdLightbulb,
   MdFolderOpen,
   MdSearch,
+  MdLogout,
 } from "react-icons/md";
 import "./_group.css";
 
@@ -64,18 +65,24 @@ function IconBtn({ title, onClick, disabled, icon }: IconButtonProps) {
       title={title}
       onClick={onClick}
       disabled={disabled}
-      className={`lve-btn lve-btn-secondary lve-btn-sm !px-2 ${disabled ? "opacity-40 cursor-not-allowed" : ""}`}
+      className="lve-btn lve-btn-secondary lve-btn-sm !px-3"
     >
       {icon}
     </button>
   );
 }
 
-function FieldLabel({ children }: { children: React.ReactNode }) {
+function PanelCloseButton({ onClose }: { onClose: () => void }) {
   return (
-    <label className="lve-livvic block text-[13px] font-semibold mb-1" style={{ color: "#0d2c41" }}>
-      {children}
-    </label>
+    <button
+      type="button"
+      onClick={onClose}
+      title="Close"
+      className="inline-flex items-center justify-center w-9 h-9 rounded-full transition-colors hover:bg-[#d72714] hover:text-white"
+      style={{ color: "var(--color-lve-dark-navy)" }}
+    >
+      <MdClose size={20} />
+    </button>
   );
 }
 
@@ -83,24 +90,16 @@ function CompanySelectionModal({ open, onClose, onSelect }: { open: boolean; onC
   if (!open) return null;
   return (
     <div className="lve-root fixed inset-0 z-[65] flex items-center justify-center bg-black/40 p-6">
-      <div className="lve-panel w-[520px] max-w-full">
+      <div className="lve-panel w-[560px] max-w-full">
         <div className="lve-panel-header">
           <span>Change Company</span>
-          <button
-            type="button"
-            onClick={onClose}
-            className="inline-flex items-center justify-center w-7 h-7 rounded-[4px] hover:bg-[#d72714] hover:text-white"
-            style={{ color: "#ffffff" }}
-            title="Close"
-          >
-            <MdClose size={18} />
-          </button>
+          <PanelCloseButton onClose={onClose} />
         </div>
-        <div className="lve-panel-body flex flex-col gap-2">
-          <p className="text-[13px]" style={{ color: "#3d3d3d" }}>
+        <div className="lve-panel-body flex flex-col gap-4">
+          <p className="font-body text-[16px]" style={{ fontFamily: "var(--font-body)", color: "var(--color-lve-body)" }}>
             Select the company this cheque should be assigned to:
           </p>
-          <div className="border rounded-[3px] divide-y" style={{ borderColor: "#c7d0d8" }}>
+          <div className="rounded-[8px] divide-y overflow-hidden" style={{ border: "1px solid #e3e6ea" }}>
             {COMPANIES.map((c) => (
               <button
                 key={c}
@@ -109,8 +108,8 @@ function CompanySelectionModal({ open, onClose, onSelect }: { open: boolean; onC
                   onSelect(c);
                   onClose();
                 }}
-                className="w-full text-left px-3 py-2 text-[13px] hover:bg-[#003578] hover:text-white transition-colors"
-                style={{ color: "#0d2c41" }}
+                className="w-full text-left px-4 py-3 text-[16px] transition-colors hover:bg-[#05579B] hover:text-white"
+                style={{ fontFamily: "var(--font-body)", color: "var(--color-lve-body)" }}
               >
                 {c}
               </button>
@@ -138,37 +137,30 @@ function InfoDialog({
   onOk?: () => void;
 }) {
   if (!open) return null;
-  const width = variant === "confirm" ? 420 : 440;
+  const width = variant === "confirm" ? 460 : 480;
   return (
     <div className="lve-root fixed inset-0 z-[70] flex items-center justify-center bg-black/40 p-6">
       <div className="lve-panel" style={{ width, maxWidth: "100%" }}>
         <div className="lve-panel-header">
           <span>Information</span>
-          <button
-            type="button"
-            onClick={variant === "info" ? onOk : onNo}
-            className="inline-flex items-center justify-center w-7 h-7 rounded-[4px] hover:bg-[#d72714] hover:text-white"
-            title="Close"
-          >
-            <MdClose size={18} />
-          </button>
+          <PanelCloseButton onClose={variant === "info" ? (onOk ?? (() => {})) : (onNo ?? (() => {}))} />
         </div>
-        <div className="lve-panel-body flex flex-col gap-4">
-          <p className="text-[14px]" style={{ color: "#3d3d3d", fontFamily: "Mulish, system-ui, sans-serif" }}>
+        <div className="lve-panel-body flex flex-col gap-6">
+          <p className="text-[16px]" style={{ fontFamily: "var(--font-body)", color: "var(--color-lve-body)" }}>
             {message}
           </p>
-          <div className="flex items-center justify-center gap-3 pt-1">
+          <div className="flex items-center justify-center gap-3">
             {variant === "confirm" ? (
               <>
-                <button type="button" className="lve-btn lve-btn-sm min-w-[100px] justify-center" onClick={onYes}>
+                <button type="button" className="lve-btn lve-btn-sm min-w-[120px]" onClick={onYes}>
                   Yes
                 </button>
-                <button type="button" className="lve-btn lve-btn-secondary lve-btn-sm min-w-[100px] justify-center" onClick={onNo}>
+                <button type="button" className="lve-btn lve-btn-secondary lve-btn-sm min-w-[120px]" onClick={onNo}>
                   No
                 </button>
               </>
             ) : (
-              <button type="button" className="lve-btn lve-btn-sm min-w-[100px] justify-center" onClick={onOk}>
+              <button type="button" className="lve-btn lve-btn-sm min-w-[120px]" onClick={onOk}>
                 OK
               </button>
             )}
@@ -279,95 +271,88 @@ function ChequeLoggerModal({ open, onClose }: { open: boolean; onClose: () => vo
 
   if (!open) return null;
 
-  const fillerCount = Math.max(0, 6);
+  const fillerCount = 6;
   const cols: { key: string; label: string; width: string; align?: "left" | "right" }[] = [
-    { key: "chequeNo", label: "CHEQNO", width: "80px" },
+    { key: "chequeNo", label: "CHEQNO", width: "90px" },
     { key: "transferCompany", label: "TRANSFERCOMPANY", width: "auto" },
-    { key: "amount", label: "AMOUNT", width: "90px", align: "right" },
-    { key: "loggedBy", label: "LOGGEDBY", width: "85px" },
-    { key: "date", label: "DATELOGGED", width: "105px" },
-    { key: "deleted", label: "DELETED", width: "75px" },
-    { key: "deletedDate", label: "DELETEDDATE", width: "110px" },
-    { key: "deletedBy", label: "DELETEDBY", width: "90px" },
-    { key: "assigned", label: "ASSIGNED", width: "80px" },
-    { key: "assignedDate", label: "ASSIGNEDDATE", width: "110px" },
-    { key: "assignedBy", label: "ASSIGNEDBY", width: "95px" },
+    { key: "amount", label: "AMOUNT", width: "110px", align: "right" },
+    { key: "loggedBy", label: "LOGGEDBY", width: "100px" },
+    { key: "date", label: "DATELOGGED", width: "120px" },
+    { key: "deleted", label: "DELETED", width: "90px" },
+    { key: "deletedDate", label: "DELETEDDATE", width: "130px" },
+    { key: "deletedBy", label: "DELETEDBY", width: "105px" },
+    { key: "assigned", label: "ASSIGNED", width: "95px" },
+    { key: "assignedDate", label: "ASSIGNEDDATE", width: "130px" },
+    { key: "assignedBy", label: "ASSIGNEDBY", width: "110px" },
   ];
 
   return (
     <div className="lve-root fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-6">
-      <div className="lve-panel w-[1200px] max-w-full max-h-[90vh] flex flex-col">
+      <div className="lve-panel w-[1200px] max-w-full max-h-[92vh] flex flex-col">
         <div className="lve-panel-header">
           <span>Cheque Logger</span>
-          <button
-            type="button"
-            onClick={onClose}
-            className="inline-flex items-center justify-center w-7 h-7 rounded-[4px] hover:bg-[#d72714] hover:text-white"
-            title="Close"
-          >
-            <MdClose size={18} />
-          </button>
+          <PanelCloseButton onClose={onClose} />
         </div>
 
-        <div className="lve-panel-body overflow-auto flex flex-col gap-4">
+        <div className="lve-panel-body overflow-auto flex flex-col gap-6">
           {/* Top action row */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <input
               readOnly
               value="225810"
-              className="lve-input !text-[14px]"
-              style={{ width: 120 }}
+              className="lve-input"
+              style={{ width: 140 }}
               title="Policy No"
             />
-            <IconBtn title="Add Cheque" icon={<MdAddCircle size={16} />} onClick={startNew} disabled={creating} />
-            <IconBtn title="Post Cheque" icon={<MdPublish size={16} />} onClick={postCheque} disabled={!creating} />
-            <IconBtn title="Cancel" icon={<MdCancel size={16} />} onClick={cancelNew} disabled={!creating} />
+            <IconBtn title="Add Cheque" icon={<MdAddCircle size={18} />} onClick={startNew} disabled={creating} />
+            <IconBtn title="Post Cheque" icon={<MdPublish size={18} />} onClick={postCheque} disabled={!creating} />
+            <IconBtn title="Cancel" icon={<MdCancel size={18} />} onClick={cancelNew} disabled={!creating} />
             <IconBtn
               title="Delete"
-              icon={<MdDelete size={16} />}
+              icon={<MdDelete size={18} />}
               disabled={creating || selected === null}
               onClick={() => {
                 if (selected !== null) setConfirmDelete(cheques[selected]);
               }}
             />
-            <IconBtn title="Change Company" icon={<MdLightbulb size={16} />} onClick={() => setCompanyOpen(true)} />
-            <IconBtn title="Open" icon={<MdFolderOpen size={16} />} onClick={() => {}} />
-            <input readOnly value={companyName} className="lve-input flex-1 !text-[14px]" title="Company" />
+            <IconBtn title="Change Company" icon={<MdLightbulb size={18} />} onClick={() => setCompanyOpen(true)} />
+            <IconBtn title="Open" icon={<MdFolderOpen size={18} />} onClick={() => {}} />
+            <input readOnly value={companyName} className="lve-input flex-1 min-w-[260px]" title="Company" />
           </div>
 
           {/* Header fields row */}
-          <div className="flex items-end gap-3">
+          <div className="flex items-end gap-4 flex-wrap">
             <div>
-              <FieldLabel>Cheque No</FieldLabel>
+              <label className="lve-label">Cheque No</label>
               <input
                 className="lve-input"
-                style={{ width: 120 }}
+                style={{ width: 140 }}
                 value={creating ? (draft.chequeNo ?? "") : ""}
                 onChange={(e) => setDraft((d) => ({ ...d, chequeNo: e.target.value }))}
                 readOnly={!creating}
               />
             </div>
             <div>
-              <FieldLabel>Date</FieldLabel>
-              <input className="lve-input" style={{ width: 120 }} value={posted.date} disabled />
+              <label className="lve-label">Date</label>
+              <input className="lve-input" style={{ width: 140 }} value={posted.date} disabled />
             </div>
             <div>
-              <FieldLabel>Amount</FieldLabel>
-              <input className="lve-input text-right" style={{ width: 140 }} value={posted.amount} disabled />
+              <label className="lve-label">Amount</label>
+              <input className="lve-input text-right" style={{ width: 160 }} value={posted.amount} disabled />
             </div>
-            <div className="flex-1">
-              <FieldLabel>Transfer Company</FieldLabel>
+            <div className="flex-1 min-w-[260px]">
+              <label className="lve-label">Transfer Company</label>
               <input className="lve-input w-full" value={posted.transferCompany} disabled />
             </div>
           </div>
 
           {/* Data grid */}
           <div className="overflow-x-auto">
-            <table className="lve-grid w-full text-[12px]">
+            <table className="lve-grid">
               <thead>
                 <tr>
                   {cols.map((c) => (
-                    <th key={c.key} style={{ width: c.width, textAlign: c.align ?? "left" }} className="!px-2">
+                    <th key={c.key} style={{ width: c.width, textAlign: c.align ?? "left" }}>
                       {c.label}
                     </th>
                   ))}
@@ -377,13 +362,13 @@ function ChequeLoggerModal({ open, onClose }: { open: boolean; onClose: () => vo
                 {cheques.map((row, i) => (
                   <tr
                     key={`${row.chequeNo}-${i}`}
-                    className={selected === i ? "lve-row-selected cursor-pointer" : "cursor-pointer"}
+                    className={`cursor-pointer ${selected === i ? "lve-row-selected" : ""}`}
                     onClick={() => setSelected(i)}
                   >
                     {cols.map((c) => {
                       const v = (row as unknown as Record<string, string>)[c.key] ?? "";
                       return (
-                        <td key={c.key} style={{ textAlign: c.align ?? "left" }} className="!px-2">
+                        <td key={c.key} style={{ textAlign: c.align ?? "left" }}>
                           {v}
                         </td>
                       );
@@ -393,9 +378,7 @@ function ChequeLoggerModal({ open, onClose }: { open: boolean; onClose: () => vo
                 {Array.from({ length: fillerCount }).map((_, i) => (
                   <tr key={`filler-${i}`} className="lve-row-empty">
                     {cols.map((c) => (
-                      <td key={c.key} className="!px-2">
-                        &nbsp;
-                      </td>
+                      <td key={c.key}>&nbsp;</td>
                     ))}
                   </tr>
                 ))}
@@ -407,13 +390,13 @@ function ChequeLoggerModal({ open, onClose }: { open: boolean; onClose: () => vo
           <div className="flex items-center gap-3 pt-1">
             <input
               className="lve-input"
-              style={{ width: 180 }}
+              style={{ width: 220 }}
               placeholder="Cheque No"
               value={findValue}
               onChange={(e) => setFindValue(e.target.value)}
             />
             <button type="button" className="lve-btn lve-btn-secondary lve-btn-sm" onClick={runFind} title="Find Cheque">
-              <MdSearch size={16} />
+              <MdSearch size={18} />
               <span>Find Cheque</span>
             </button>
           </div>
@@ -442,15 +425,60 @@ function ChequeLoggerModal({ open, onClose }: { open: boolean; onClose: () => vo
   );
 }
 
+function Header() {
+  return (
+    <header
+      className="w-full flex items-center"
+      style={{ background: "var(--color-lve-navy)", color: "#ffffff", height: 72 }}
+    >
+      <div className="flex items-center gap-6 px-[48px]">
+        <div className="flex items-baseline gap-0.5 lve-livvic" style={{ fontFamily: "var(--font-sans)" }}>
+          <span className="text-[28px] font-bold leading-none text-white">LV</span>
+          <span className="text-[28px] font-bold leading-none" style={{ color: "#00b140" }}>=</span>
+        </div>
+        <button
+          type="button"
+          className="lve-btn-ghost inline-flex items-center gap-2 text-white text-[14px] px-3 py-1 rounded-full hover:bg-white/10"
+          style={{ fontFamily: "var(--font-sans)" }}
+        >
+          <MdLogout size={16} />
+          <span>Logout</span>
+        </button>
+        <div className="w-px h-8 bg-white/30" />
+        <div className="text-[18px] font-semibold" style={{ fontFamily: "var(--font-sans)" }}>
+          CLANAD — Policy Workspace
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function Footer() {
+  return (
+    <footer
+      className="w-full bg-white border-t mt-auto px-[48px] py-6 flex items-center justify-between"
+      style={{ borderColor: "#e3e6ea" }}
+    >
+      <div className="flex items-baseline gap-0.5" style={{ fontFamily: "var(--font-sans)" }}>
+        <span className="text-[22px] font-bold leading-none" style={{ color: "var(--color-lve-navy)" }}>LV</span>
+        <span className="text-[22px] font-bold leading-none" style={{ color: "#00b140" }}>=</span>
+      </div>
+      <div className="text-[12px]" style={{ color: "var(--color-lve-body)", fontFamily: "var(--font-body)" }}>
+        Liverpool Victoria Financial Services Limited · County Gates, Bournemouth BH1 2NF
+      </div>
+    </footer>
+  );
+}
+
 export function Toolbar() {
   const [editing, setEditing] = useState(false);
   const [logOpen, setLogOpen] = useState(false);
 
-  const buttons: { label: string; primary?: boolean; toggle?: boolean; onClick?: () => void; disabled?: boolean }[] = [
+  const buttons: { label: string; onClick?: () => void; disabled?: boolean }[] = [
     { label: "New App" },
     { label: "New Quote" },
     { label: "Sim App" },
-    { label: editing ? "Save" : "Edit", toggle: true, onClick: () => setEditing((v) => !v) },
+    { label: editing ? "Save" : "Edit", onClick: () => setEditing((v) => !v) },
     { label: "Cancel", disabled: !editing, onClick: () => setEditing(false) },
     { label: "Search" },
   ];
@@ -461,29 +489,16 @@ export function Toolbar() {
   ];
 
   return (
-    <div className="lve-root min-h-screen w-full" style={{ background: "var(--lve-bg)" }}>
-      <header
-        className="w-full px-6 py-3 flex items-center justify-between border-b"
-        style={{ background: "var(--lve-header-bg)", color: "var(--lve-accent)", borderColor: "#d4dcd6" }}
-      >
-        <div className="flex items-center gap-3">
-          <div className="lve-livvic font-bold text-[22px] tracking-tight flex items-baseline" style={{ color: "#1a1a1a" }}>
-            <span>LV</span>
-            <span style={{ color: "var(--lve-primary)" }}>=</span>
-          </div>
-          <div className="w-px h-6" style={{ background: "#d4dcd6" }} />
-          <div className="lve-livvic font-semibold text-[14px] tracking-wide" style={{ color: "var(--lve-accent)" }}>
-            CLANAD
-          </div>
-        </div>
-        <div className="text-[12px]" style={{ color: "#5a6b60" }}>Policy 225810 · JSMITH</div>
-      </header>
+    <div className="lve-root min-h-screen flex flex-col">
+      <Header />
 
-      <main className="px-6 py-6">
+      <main className="flex-1 px-[48px] py-8">
         <div className="lve-panel">
           <div className="lve-panel-header">
-            <span>Policy Workspace</span>
-            <span className="text-[12px] opacity-80">{editing ? "Edit Mode" : "View Mode"}</span>
+            <span>Policy 225810 — Mr A Sample</span>
+            <span className="text-[14px] font-normal" style={{ color: editing ? "var(--color-lve-error)" : "var(--color-lve-link)", fontFamily: "var(--font-body)" }}>
+              {editing ? "Edit Mode" : "View Mode"}
+            </span>
           </div>
           <div className="lve-panel-body">
             <div className="flex flex-wrap items-center gap-2 mb-6">
@@ -494,7 +509,7 @@ export function Toolbar() {
                   title={b.label}
                   disabled={b.disabled}
                   onClick={b.onClick}
-                  className={`lve-btn lve-btn-secondary lve-btn-sm ${b.disabled ? "opacity-40 cursor-not-allowed" : ""}`}
+                  className="lve-btn lve-btn-secondary lve-btn-sm"
                 >
                   <span>{b.label}</span>
                 </button>
@@ -504,7 +519,7 @@ export function Toolbar() {
                 title="Log"
                 disabled={editing}
                 onClick={() => setLogOpen(true)}
-                className={`lve-btn lve-btn-secondary lve-btn-sm ${editing ? "opacity-40 cursor-not-allowed" : ""}`}
+                className="lve-btn lve-btn-secondary lve-btn-sm"
               >
                 <MdHistory size={18} />
                 <span>Log</span>
@@ -521,10 +536,7 @@ export function Toolbar() {
               ))}
             </div>
 
-            <div
-              className="grid grid-cols-3 gap-4 text-[13px]"
-              style={{ color: "#0d2c41" }}
-            >
+            <div className="grid grid-cols-3 gap-x-6 gap-y-5">
               {[
                 { l: "Policy No", v: "225810" },
                 { l: "Policyholder", v: "Mr A Sample" },
@@ -534,12 +546,8 @@ export function Toolbar() {
                 { l: "Inception", v: "01/03/2018" },
               ].map((f) => (
                 <div key={f.l}>
-                  <div className="lve-livvic font-semibold text-[12px] mb-1" style={{ color: "#0d2c41" }}>
-                    {f.l}
-                  </div>
-                  <div className="lve-input w-full flex items-center" style={{ background: "#eef1f4" }}>
-                    {f.v}
-                  </div>
+                  <label className="lve-label">{f.l}</label>
+                  <input className="lve-input w-full" value={f.v} disabled />
                 </div>
               ))}
             </div>
@@ -548,6 +556,8 @@ export function Toolbar() {
 
         <ChequeLoggerModal open={logOpen} onClose={() => setLogOpen(false)} />
       </main>
+
+      <Footer />
     </div>
   );
 }

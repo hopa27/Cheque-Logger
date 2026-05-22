@@ -1,0 +1,88 @@
+Prompt — LVE Component Library Styling (LV= CLANAD design system)
+
+Set up a TailwindCSS v4 design system called the LVE Component Library. Use only Google Fonts Livvic (headers / buttons / tabs / labels) and Mulish (body / inputs / grid data), and only icons from react-icons/md.
+
+1. Theme tokens (Tailwind v4 @theme)
+@import "tailwindcss";
+ 
+@theme {
+  --color-lve-primary: #006cf4;
+  --color-lve-primary-hover: #003578;
+  --color-lve-navy: #00263e;
+  --color-lve-dark-navy: #002f5c;
+  --color-lve-link: #005a9c;
+  --color-lve-secondary: #04589b;
+  --color-lve-highlight: #05579B;
+  --color-lve-green: #178830;          /* focus border */
+  --color-lve-error: #d72714;
+  --color-lve-disabled: #979797;
+  --color-lve-body: #3d3d3d;
+  --color-lve-border: #BBBBBB;
+  --color-lve-disabled-bg: #CCCCCC;
+  --color-lve-disabled-border: #ACACAC;
+  --color-lve-tab-inactive-bg: #eaf5f8;
+  --color-lve-tab-active-text: #4a4a49;
+  --color-lve-tab-inactive-text: #0d2c41;
+  --color-lve-weekday-bg: #eef4f8;
+  --color-lve-page-bg: #f0f0f0;
+  --color-lve-row-alt: #e7ebec34;
+ 
+  --font-sans: 'Livvic', sans-serif;
+  --font-body: 'Mulish', sans-serif;
+}
+ 
+:root { --radius: 30px; --primary: 213 100% 48%; --ring: 213 100% 48%; }
+
+2. Base layer
+html, body, #root { min-height: 100%; }
+body: font Livvic, background var(--color-lve-page-bg), color var(--color-lve-body), antialiased, zoom: 0.8 (entire app is rendered at 80% zoom).
+Custom scrollbar: 6px wide, transparent track, thumb #62bda8 (hover #4ea896), radius 6px.
+Utility .hatch-outside: 45° repeating linear-gradient hatch using #e7ebec 5–10px bands.
+3. Component layer (exact sizes)
+Inputs — .lve-input
+
+height 44px, radius 8px, border 1px #BBBBBB, white background, padding 8px 12px.
+Font Mulish 16px / 26px line-height, color body.
+Hover (enabled, non-readonly): border #178830.
+Focus: border 3px solid #178830, padding compensates to 6px 10px.
+Disabled (:disabled or [data-disabled="true"]): bg #CCCCCC, border 2px #ACACAC, padding 7px 11px, cursor: not-allowed, body text color, opacity 1.
+Error ([data-error="true"]): border + text in #d72714 (placeholder too).
+Buttons
+
+Primary .lve-btn — inline-flex, gap 8px, height 44px, padding 0 32px, radius 30px (pill), Livvic 16px/400, bg #006cf4, white text, subtle shadow 0 2px 4px rgba(0,0,0,.08), 1px transparent border. Hover: bg #003578. Disabled: bg #979797, white text, opacity 1, not-allowed.
+Secondary .lve-btn-secondary — white bg, text #04589b, 1px border #04589b, font-weight 700. Hover: bg #003578, white text + border.
+Ghost .lve-btn-ghost — transparent, body color, no shadow/border. Hover: bg rgba(0,0,0,.04).
+Small modifier .lve-btn-sm — height 36px, padding 0 16px, font 14px (applies to any of the above).
+Tabs — .lve-tab
+
+min-width: 180px, top corners radius 8px, padding 16px 32px, Livvic 18px / 600, bg #eaf5f8, text #0d2c41, white-space: nowrap.
+Active ([data-state="active"] or .active): white bg, text #4a4a49, shadow 0 -2px 6px rgba(0,0,0,.04).
+Panel — .lve-panel / .lve-panel-header / .lve-panel-body
+
+Panel: white bg, radius 8px, 1px border #e3e6ea.
+Header: padding 16px 24px, bottom border #e3e6ea, Livvic 18px / 600, color dark-navy.
+Body: padding 24px.
+Data grid — .lve-grid
+
+width: 100%, border-collapse: separate; border-spacing: 0, font Mulish.
+thead th: padding 24px 5px, Livvic 18px / 600, color dark-navy, top + bottom 3px border #04589b, left-aligned, white bg.
+tbody td: padding 12px 5px, Mulish 16px / 300, body color.
+Alternating row bg #e7ebec34.
+Row hover: bg #05579B, white text (including a).
+a inside grid: color #005a9c, underlined.
+Field label — .lve-label
+
+Block, Livvic 14px / 500, color dark-navy, margin-bottom: 6px.
+4. Page shell convention
+<div className="min-h-screen flex flex-col bg-[#f0f0f0]">
+  <Header />            {/* navy bar — LV logo + Logout + divider + page title */}
+  <main className="flex-1 px-[142px] py-8">…</main>
+  <Footer />            {/* white bar — logo + address, sticks to bottom via mt-auto */}
+</div>
+
+5. Conventions
+All borders/radii: input/panel 8px, button pill 30px.
+Headers, buttons, tabs, labels, grid headers → Livvic. Body text, inputs, grid cells → Mulish.
+Only react-icons/md icons; do not pull in any other icon library.
+Use the LVE classes (lve-input, lve-btn, lve-btn-secondary, lve-btn-sm, lve-btn-ghost, lve-tab, lve-panel, lve-panel-header, lve-panel-body, lve-grid, lve-label) and Tailwind arbitrary classes built from the tokens above (e.g. bg-[#002f5c], text-[#0d2c41]).
+No emojis. All data is static / client-side unless noted otherwise.

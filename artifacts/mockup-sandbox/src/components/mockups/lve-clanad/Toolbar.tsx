@@ -431,7 +431,7 @@ function Header() {
       className="w-full flex items-center"
       style={{ background: "var(--color-lve-navy)", color: "#ffffff", height: 72 }}
     >
-      <div className="flex items-center gap-6 px-[48px]">
+      <div className="flex items-center gap-6 px-[142px]">
         <img
           src="/__mockup/images/lv-logo.png"
           alt="LV="
@@ -456,7 +456,7 @@ function Header() {
 function Footer() {
   return (
     <footer
-      className="w-full bg-white border-t mt-auto px-[48px] py-6 flex items-center justify-between"
+      className="w-full bg-white border-t mt-auto px-[142px] py-6 flex items-center justify-between"
       style={{ borderColor: "#e3e6ea" }}
     >
       <img
@@ -494,7 +494,7 @@ export function Toolbar() {
     <div className="lve-root min-h-screen flex flex-col">
       <Header />
 
-      <main className="flex-1 px-[48px] py-8">
+      <main className="flex-1 px-[142px] py-8">
         <div className="lve-panel">
           <div className="lve-panel-header">
             <span>Policy 225810 — Mr A Sample</span>

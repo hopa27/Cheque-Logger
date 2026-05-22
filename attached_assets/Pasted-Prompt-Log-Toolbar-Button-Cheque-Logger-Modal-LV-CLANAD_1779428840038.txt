@@ -1,0 +1,87 @@
+Prompt — "Log" Toolbar Button + Cheque Logger Modal (LV= CLANAD / LVE Component Library)
+
+Build a React + TypeScript feature for the LV= CLANAD app that consists of (1) a "Log" button on the main page toolbar that opens (2) a Cheque Logger modal. Use TailwindCSS v4, fonts Livvic (labels/buttons) and Mulish (body/inputs), and only icons from react-icons/md.
+
+1. "Log" toolbar button (trigger)
+Lives inside the main page toolbar container <div className="flex flex-wrap items-center gap-2 mb-6">, alongside other action buttons (New App, New Quote, Sim App, Edit/Save, Cancel, Search, Log, CRS, Reports, Company).
+Markup: <button type="button" className="lve-btn lve-btn-secondary lve-btn-sm" title="Log"><MdHistory size={18} /><span>Log</span></button>.
+Icon: MdHistory from react-icons/md.
+Disabled while the page is in edit mode (enabled: !editing). When disabled, render at 40% opacity with cursor-not-allowed.
+onClick sets logOpen = true, mounting <ChequeLoggerModal open={logOpen} onClose={() => setLogOpen(false)} /> (rendered at the end of the toolbar component).
+2. Cheque Logger modal
+Component signature
+
+ChequeLoggerModal({ open: boolean; onClose: () => void })
+
+Render nothing when open is false. Backed by a ChequesContext exposing cheques, addCheque(c), markChequeDeleted(chequeNo, deletedBy).
+
+Outer shell
+
+Centered modal over fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-6.
+Panel: white, lve-panel, 1200px wide, max-w-full max-h-[90vh] flex flex-col.
+Header bar (lve-panel-header, flex between): title "Cheque Logger" + close (×) icon button (MdClose, 18px, 28×28, rounded-4px, navy text, hover bg #d72714 white).
+Body: lve-panel-body overflow-auto flex flex-col gap-4.
+Top action row (flex items-center gap-2)
+
+Read-only Policy No input value 225810, 120px wide, 36px tall, lve-input !text-[14px].
+Square icon toolbar buttons (lve-btn lve-btn-secondary lve-btn-sm !px-2, 16px icons, native title tooltip, disabled state: opacity-40 cursor-not-allowed):
+Add Cheque — MdAddCircle — disabled while already in add mode (creating === true).
+Post Cheque — MdPublish — enabled only when creating === true.
+Cancel — MdCancel — enabled only when creating === true; exits add mode and clears posted fields.
+Delete — MdDelete — disabled when creating === true; opens Yes/No confirm dialog.
+Change Company — MdLightbulb — opens CompanySelectionModal.
+Open — MdFolderOpen — no-op placeholder.
+Read-only company name input (flex-1, default "Liverpool Victoria Friendly Society Limited", updated by the company selector).
+Header fields row (flex items-end gap-3) — four labeled fields. Labels: Livvic semibold 13px #0d2c41. Inputs: 36px tall, 14px, lve-input.
+
+Cheque No — 120px, editable only when creating; otherwise empty/readonly. Bound to draft.chequeNo.
+Date — 120px, disabled, value posted.date.
+Amount — 140px, disabled, right-aligned, value posted.amount.
+Transfer Company — flex-1, disabled, value posted.transferCompany.
+Data grid (full-width table, lve-grid w-full text-[12px], nowrap cells, tight !px-2)
+
+Columns (in order, fixed widths in px unless flex):
+CHEQNO 80 · TRANSFERCOMPANY flex · AMOUNT 90 right-aligned · LOGGEDBY 85 · DATELOGGED 105 · DELETED 75 · DELETEDDATE 110 · DELETEDBY 90 · ASSIGNED 80 · ASSIGNEDDATE 110 · ASSIGNEDBY 95.
+
+Click any row to select it (cursor: pointer); selected row highlights with bg #003578 and color #ffffff on every cell.
+After the data rows, render 6 empty filler rows so the grid keeps a consistent visual height.
+Find row (flex items-center gap-3 pt-1)
+
+Text input (180px) bound to findValue.
+Secondary button Find Cheque with MdSearch icon — selects the first row whose chequeNo includes the trimmed lowercased query.
+Behavior / state
+
+State: selected (index), findValue, creating, draft (Cheque), posted {date, amount, transferCompany}, info (string|null), companyOpen, confirmDelete (Cheque|null), companyName.
+
+In-memory lookup CHEQUE_DB (5 records, keyed by cheque number):
+
+chequeNo	date	amount	transferCompany
+232693	12/05/2026	12,450.00	Liverpool Victoria Friendly Society Limited
+232694	13/05/2026	3,200.50	Aviva Life & Pensions UK Limited
+232695	14/05/2026	8,775.00	Legal & General Assurance Society
+232696	15/05/2026	5,120.75	Prudential Assurance Company Limited
+232697	15/05/2026	9,980.00	Standard Life Assurance Limited
+Add Cheque (startNew): set draft.chequeNo = String(lastChequeNo + 1) (fallback base 232695), draft.date = new Date().toLocaleDateString("en-GB"), loggedBy = "JSMITH"; clear posted fields; creating = true.
+Cancel (cancelNew): clear posted fields; creating = false.
+Post Cheque (postCheque): validate non-empty cheque no (else info "Please enter a Cheque No before posting."). Look up in CHEQUE_DB; if missing → info "No cheque found in database for Cheque No {no}." and clear posted. If already in cheques → info "Cheque No {no} has already been logged.". On success: set posted = hit, append {chequeNo, loggedBy:"JSMITH", ...hit} via addCheque, select the new row, and exit add mode (creating = false).
+Delete opens a Yes/No confirm modal "Remove this Cheque {chequeNo} from the Log?". Yes performs a soft delete via markChequeDeleted(chequeNo, "UAT1"): the row stays visible but DELETED = "Y", DELETEDDATE = today (dd/MM/yyyy via en-GB locale), DELETEDBY = "UAT1".
+Change Company opens CompanySelectionModal; selection updates companyName only (does not touch posted/grid data).
+Inline "Information" dialog (used for both confirm and info):
+
+Same lve-panel styling, header "Information" with × close.
+Body Mulish 14px #3d3d3d, message text, followed by either two centered buttons Yes (lve-btn) / No (lve-btn lve-btn-secondary) for confirms, or a single centered OK (lve-btn) for info messages. All confirmation buttons: lve-btn-sm min-w-[100px] justify-center.
+Sub-dialog widths: confirm 420px, info 440px, both z-[70].
+Sample seed data for cheques (3 rows, all assigned = "Y"):
+
+chequeNo	transferCompany	amount	loggedBy	date	assignedDate	assignedBy
+232693	Liverpool Victoria Friendly Society Limited	12,450.00	JSMITH	12/05/2026	12/05/2026	UAT1
+232694	Aviva Life & Pensions UK Limited	3,200.50	AKHAN	13/05/2026	13/05/2026	UAT2
+232695	Legal & General Assurance Society	8,775.00	JSMITH	14/05/2026	14/05/2026	UAT3
+All start with deleted="N", empty deletedDate/deletedBy.
+
+Conventions / tokens
+
+Only react-icons/md icons. Fonts: Livvic (labels/buttons/headers), Mulish (body/inputs).
+LVE classes: lve-panel, lve-panel-header, lve-panel-body, lve-input, lve-btn, lve-btn-secondary, lve-btn-sm, lve-grid.
+Color tokens: primary #006cf4, hover #003578 (also row selection bg), navy #00263e, dark navy #002f5c, error #d72714, label text #0d2c41, body text #3d3d3d.
+No emojis. No external icon libraries. All data static / client-side; no backend calls.

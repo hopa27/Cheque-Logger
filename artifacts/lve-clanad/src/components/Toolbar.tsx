@@ -310,9 +310,10 @@ function ChequeLoggerModal({ open, onClose }: { open: boolean; onClose: () => vo
             <IconBtn
               title="Delete"
               icon={<MdDelete size={18} />}
-              disabled={creating || selected === null}
+              disabled={creating}
               onClick={() => {
-                if (selected !== null) setConfirmDelete(cheques[selected] ?? null);
+                const target = selected !== null ? cheques[selected] : cheques[cheques.length - 1];
+                if (target) setConfirmDelete(target);
               }}
             />
             <IconBtn title="Change Company" icon={<MdLightbulb size={18} />} onClick={() => setCompanyOpen(true)} />

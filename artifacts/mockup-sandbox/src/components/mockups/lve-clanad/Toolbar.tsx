@@ -456,7 +456,7 @@ function Header() {
 function Footer() {
   return (
     <footer
-      className="w-full bg-white border-t mt-auto px-[142px] py-6 flex items-center justify-between"
+      className="w-full bg-white border-t mt-auto px-[142px] py-6 flex items-center justify-between sticky bottom-0 z-40"
       style={{ borderColor: "#e3e6ea" }}
     >
       <img

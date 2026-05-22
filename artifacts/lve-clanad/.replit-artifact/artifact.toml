@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "LV= CLANAD"
+version = "1.0.0"
+id = "artifacts/lve-clanad"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18970
+
+[services.development]
+run = "pnpm --filter @workspace/lve-clanad run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lve-clanad", "run", "build" ]
+publicDir = "artifacts/lve-clanad/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18970"
+BASE_PATH = "/"

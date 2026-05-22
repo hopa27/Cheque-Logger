@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Livvic:wght@400;500;600;700&family=Mulish:wght@300;400;500;600;700&display=swap');
+
+/* LVE Component Library — scoped to .lve-root. */
+
+.lve-root {
+  --color-lve-primary: #006cf4;
+  --color-lve-primary-hover: #003578;
+  --color-lve-navy: #00263e;
+  --color-lve-dark-navy: #002f5c;
+  --color-lve-link: #005a9c;
+  --color-lve-secondary: #04589b;
+  --color-lve-highlight: #05579B;
+  --color-lve-green: #178830;
+  --color-lve-error: #d72714;
+  --color-lve-disabled: #979797;
+  --color-lve-body: #3d3d3d;
+  --color-lve-border: #BBBBBB;
+  --color-lve-disabled-bg: #CCCCCC;
+  --color-lve-disabled-border: #ACACAC;
+  --color-lve-tab-inactive-bg: #eaf5f8;
+  --color-lve-tab-active-text: #4a4a49;
+  --color-lve-tab-inactive-text: #0d2c41;
+  --color-lve-weekday-bg: #eef4f8;
+  --color-lve-page-bg: #f0f0f0;
+  --color-lve-row-alt: #e7ebec34;
+
+  --font-sans: 'Livvic', sans-serif;
+  --font-body: 'Mulish', sans-serif;
+
+  font-family: var(--font-sans);
+  background: var(--color-lve-page-bg);
+  color: var(--color-lve-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.lve-root ::-webkit-scrollbar { width: 6px; height: 6px; }
+.lve-root ::-webkit-scrollbar-track { background: transparent; }
+.lve-root ::-webkit-scrollbar-thumb { background: #62bda8; border-radius: 6px; }
+.lve-root ::-webkit-scrollbar-thumb:hover { background: #4ea896; }
+
+.lve-root .hatch-outside {
+  background-image: repeating-linear-gradient(
+    45deg,
+    #e7ebec 0,
+    #e7ebec 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+/* Inputs */
+.lve-root .lve-input {
+  display: block;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--color-lve-border);
+  background: #ffffff;
+  padding: 8px 12px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--color-lve-body);
+  outline: none;
+  transition: border-color 120ms ease, padding 0s;
+}
+.lve-root .lve-input:hover:not(:disabled):not([data-disabled="true"]):not([readonly]) {
+  border-color: var(--color-lve-green);
+}
+.lve-root .lve-input:focus:not(:disabled):not([data-disabled="true"]) {
+  border: 3px solid var(--color-lve-green);
+  padding: 6px 10px;
+}
+.lve-root .lve-input:disabled,
+.lve-root .lve-input[data-disabled="true"] {
+  background: var(--color-lve-disabled-bg);
+  border: 2px solid var(--color-lve-disabled-border);
+  padding: 7px 11px;
+  cursor: not-allowed;
+  color: var(--color-lve-body);
+  opacity: 1;
+}
+.lve-root .lve-input[data-error="true"],
+.lve-root .lve-input[data-error="true"]::placeholder {
+  border-color: var(--color-lve-error);
+  color: var(--color-lve-error);
+}
+
+/* Buttons */
+.lve-root .lve-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 32px;
+  border-radius: 30px;
+  border: 1px solid transparent;
+  background: var(--color-lve-primary);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  white-space: nowrap;
+}
+.lve-root .lve-btn:hover:not(:disabled) {
+  background: var(--color-lve-primary-hover);
+}
+.lve-root .lve-btn:disabled {
+  background: var(--color-lve-disabled);
+  color: #ffffff;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.lve-root .lve-btn-secondary {
+  background: #ffffff;
+  color: var(--color-lve-secondary);
+  border: 1px solid var(--color-lve-secondary);
+  font-weight: 700;
+}
+.lve-root .lve-btn-secondary:hover:not(:disabled) {
+  background: var(--color-lve-primary-hover);
+  color: #ffffff;
+  border-color: var(--color-lve-primary-hover);
+}
+.lve-root .lve-btn-secondary:disabled {
+  background: #ffffff;
+  color: var(--color-lve-disabled);
+  border-color: var(--color-lve-disabled);
+}
+
+.lve-root .lve-btn-ghost {
+  background: transparent;
+  color: var(--color-lve-body);
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+.lve-root .lve-btn-ghost:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--color-lve-body);
+}
+
+.lve-root .lve-btn-sm {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+/* Panel */
+.lve-root .lve-panel {
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e3e6ea;
+  overflow: hidden;
+}
+.lve-root .lve-panel-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #e3e6ea;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-lve-dark-navy);
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lve-root .lve-panel-body {
+  padding: 24px;
+  background: #ffffff;
+}
+
+/* Data grid */
+.lve-root .lve-grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-body);
+  background: #ffffff;
+}
+.lve-root .lve-grid thead th {
+  padding: 24px 5px;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-lve-dark-navy);
+  text-align: left;
+  background: #ffffff;
+  border-top: 3px solid var(--color-lve-secondary);
+  border-bottom: 3px solid var(--color-lve-secondary);
+  white-space: nowrap;
+}
+.lve-root .lve-grid tbody td {
+  padding: 12px 5px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--color-lve-body);
+  white-space: nowrap;
+}
+.lve-root .lve-grid tbody tr:nth-child(even) td {
+  background: var(--color-lve-row-alt);
+}
+.lve-root .lve-grid tbody tr:hover td,
+.lve-root .lve-grid tbody tr.lve-row-selected td {
+  background: var(--color-lve-highlight);
+  color: #ffffff;
+}
+.lve-root .lve-grid tbody tr.lve-row-empty td {
+  background: #ffffff;
+  color: transparent;
+}
+.lve-root .lve-grid tbody tr.lve-row-empty:hover td {
+  background: #ffffff;
+  color: transparent;
+}
+.lve-root .lve-grid a {
+  color: var(--color-lve-link);
+  text-decoration: underline;
+}
+
+/* Field label */
+.lve-root .lve-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-lve-dark-navy);
+  margin-bottom: 6px;
+}

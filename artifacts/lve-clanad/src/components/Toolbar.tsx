@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   MdHistory,
   MdClose,
@@ -10,6 +10,7 @@ import {
   MdFolderOpen,
   MdSearch,
   MdLogout,
+  MdCheck,
 } from "react-icons/md";
 
 const LOGO_SRC = `${import.meta.env.BASE_URL}images/lv-logo.png`;
@@ -44,13 +45,87 @@ const SEED: Cheque[] = [
   { chequeNo: "232695", transferCompany: "Legal & General Assurance Society", amount: "8,775.00", loggedBy: "JSMITH", date: "14/05/2026", deleted: "N", deletedDate: "", deletedBy: "", assigned: "Y", assignedDate: "14/05/2026", assignedBy: "UAT3" },
 ];
 
-const COMPANIES = [
-  "Liverpool Victoria Friendly Society Limited",
-  "LV= General Insurance Group",
-  "LV= Asset Management",
-  "LV= Life Services Limited",
-  "Allianz Holdings plc",
+type CompanyDetail = {
+  name: string;
+  names: string[];
+  address: string[];
+  postcode: string;
+  telephone: string;
+  fax: string;
+  email: string;
+  webSite: string;
+  ourContact: string;
+  theirContact: string;
+};
+
+const COMPANY_DETAILS: CompanyDetail[] = [
+  {
+    name: "Liverpool Victoria Friendly Society Limited",
+    names: [
+      "Liverpool Victoria Friendly Society Limited",
+      "Liverpool Victoria Friendly Society Limited",
+      "LV=",
+    ],
+    address: ["Keynes House", "Tilehouse Street", "Hitchin", "Herts"],
+    postcode: "SG5 2DX",
+    telephone: "08001691111",
+    fax: "08702430078",
+    email: "",
+    webSite: "",
+    ourContact: "",
+    theirContact: "",
+  },
+  {
+    name: "LV= General Insurance Group",
+    names: ["LV= General Insurance Group Limited"],
+    address: ["County Gates", "Bournemouth"],
+    postcode: "BH1 2NF",
+    telephone: "08001234567",
+    fax: "",
+    email: "",
+    webSite: "www.lv.com",
+    ourContact: "",
+    theirContact: "",
+  },
+  {
+    name: "LV= Asset Management",
+    names: ["LV= Asset Management Limited"],
+    address: ["County Gates", "Bournemouth"],
+    postcode: "BH1 2NF",
+    telephone: "08001234568",
+    fax: "",
+    email: "",
+    webSite: "www.lv.com",
+    ourContact: "",
+    theirContact: "",
+  },
+  {
+    name: "LV= Life Services Limited",
+    names: ["LV= Life Services Limited"],
+    address: ["County Gates", "Bournemouth"],
+    postcode: "BH1 2NF",
+    telephone: "08001234569",
+    fax: "",
+    email: "",
+    webSite: "www.lv.com",
+    ourContact: "",
+    theirContact: "",
+  },
+  {
+    name: "Allianz Holdings plc",
+    names: ["Allianz Holdings plc"],
+    address: ["57 Ladymead", "Guildford", "Surrey"],
+    postcode: "GU1 1DB",
+    telephone: "01483552000",
+    fax: "",
+    email: "",
+    webSite: "www.allianz.co.uk",
+    ourContact: "",
+    theirContact: "",
+  },
 ];
+
+const COMPANIES = COMPANY_DETAILS.map((c) => c.name);
 
 type IconButtonProps = {
   title: string;
@@ -87,34 +162,150 @@ function PanelCloseButton({ onClose }: { onClose: () => void }) {
   );
 }
 
-function CompanySelectionModal({ open, onClose, onSelect }: { open: boolean; onClose: () => void; onSelect: (name: string) => void }) {
+function CompanySelectionModal({
+  open,
+  onClose,
+  onSelect,
+  initialName,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onSelect: (name: string) => void;
+  initialName?: string;
+}) {
+  const initialIdx = Math.max(0, COMPANY_DETAILS.findIndex((c) => c.name === initialName));
+  const [selectedIdx, setSelectedIdx] = useState<number>(initialIdx === -1 ? 0 : initialIdx);
+
+  useEffect(() => {
+    if (open) {
+      const idx = COMPANY_DETAILS.findIndex((c) => c.name === initialName);
+      setSelectedIdx(idx === -1 ? 0 : idx);
+    }
+  }, [open, initialName]);
+
   if (!open) return null;
+
+  const detail = COMPANY_DETAILS[selectedIdx] ?? COMPANY_DETAILS[0];
+  const VISIBLE_ROWS = 5;
+  const fillerRows = Math.max(0, VISIBLE_ROWS - COMPANY_DETAILS.length);
+
+  const labelStyle: React.CSSProperties = {
+    fontFamily: "var(--font-sans)",
+    fontSize: 13,
+    fontWeight: 700,
+    color: "var(--color-lve-dark-navy)",
+    letterSpacing: "0.02em",
+  };
+  const valueStyle: React.CSSProperties = {
+    fontFamily: "var(--font-body)",
+    fontSize: 14,
+    color: "var(--color-lve-body)",
+  };
+
+  function Row({ label, children }: { label: string; children: React.ReactNode }) {
+    return (
+      <div className="grid grid-cols-[110px_1fr] gap-3 items-start">
+        <div style={labelStyle}>{label}</div>
+        <div style={valueStyle}>{children}</div>
+      </div>
+    );
+  }
+
   return (
     <div className="lve-root fixed inset-0 z-[65] flex items-center justify-center p-6 bg-black/20">
-      <div className="lve-panel w-[560px] max-w-full">
+      <div className="lve-panel w-[720px] max-w-full">
         <div className="lve-panel-header">
-          <span>Change Company</span>
+          <span>Company Selection</span>
           <PanelCloseButton onClose={onClose} />
         </div>
-        <div className="lve-panel-body flex flex-col gap-4">
-          <p className="text-[16px]" style={{ fontFamily: "var(--font-body)", color: "var(--color-lve-body)" }}>
-            Select the company this cheque should be assigned to:
-          </p>
-          <div className="rounded-[8px] divide-y overflow-hidden" style={{ border: "1px solid #e3e6ea" }}>
-            {COMPANIES.map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => {
-                  onSelect(c);
-                  onClose();
+        <div className="lve-panel-body flex flex-col gap-5">
+          <div style={labelStyle}>Select a Company From The List Below</div>
+
+          <div className="rounded-[8px] overflow-hidden" style={{ border: "1px solid #e3e6ea" }}>
+            {COMPANY_DETAILS.map((c, i) => {
+              const selected = i === selectedIdx;
+              return (
+                <button
+                  key={c.name}
+                  type="button"
+                  onClick={() => setSelectedIdx(i)}
+                  className="w-full text-left px-4 py-2 text-[14px] transition-colors block"
+                  style={{
+                    fontFamily: "var(--font-body)",
+                    background: selected ? "var(--color-lve-navy)" : "#ffffff",
+                    color: selected ? "#ffffff" : "var(--color-lve-body)",
+                    borderTop: i === 0 ? "none" : "1px solid #e3e6ea",
+                    minHeight: 34,
+                  }}
+                >
+                  {selected ? c.name : "\u00A0"}
+                </button>
+              );
+            })}
+            {Array.from({ length: fillerRows }).map((_, i) => (
+              <div
+                key={`filler-${i}`}
+                style={{
+                  background: "#ffffff",
+                  borderTop: "1px solid #e3e6ea",
+                  minHeight: 34,
                 }}
-                className="w-full text-left px-4 py-3 text-[16px] transition-colors hover:bg-[#05579B] hover:text-white"
-                style={{ fontFamily: "var(--font-body)", color: "var(--color-lve-body)" }}
-              >
-                {c}
-              </button>
+              />
             ))}
+          </div>
+
+          <div>
+            <div style={{ ...labelStyle, marginBottom: 8 }}>Company Details</div>
+            <div
+              className="rounded-[8px] p-4 grid grid-cols-2 gap-x-8 gap-y-3"
+              style={{ border: "1px solid #e3e6ea" }}
+            >
+              <Row label="NAMES">
+                {detail.names.map((n, i) => (
+                  <div key={i}>{n}</div>
+                ))}
+              </Row>
+              <Row label="TELEPHONE">{detail.telephone || "\u00A0"}</Row>
+
+              <Row label="ADDRESS">
+                {detail.address.map((a, i) => (
+                  <div key={i}>{a}</div>
+                ))}
+              </Row>
+              <div className="flex flex-col gap-3">
+                <Row label="FAX">{detail.fax || "\u00A0"}</Row>
+                <Row label="EMAIL">{detail.email || "\u00A0"}</Row>
+                <Row label="WEB SITE">{detail.webSite || "\u00A0"}</Row>
+              </div>
+
+              <Row label="POSTCODE">{detail.postcode || "\u00A0"}</Row>
+              <div className="flex flex-col gap-3">
+                <Row label="OUR CONTACT">{detail.ourContact || "\u00A0"}</Row>
+                <Row label="THEIR CONTACT">{detail.theirContact || "\u00A0"}</Row>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center gap-3 pt-2">
+            <button
+              type="button"
+              className="lve-btn lve-btn-sm min-w-[110px]"
+              onClick={() => {
+                onSelect(detail.name);
+                onClose();
+              }}
+            >
+              <MdCheck size={16} />
+              <span>OK</span>
+            </button>
+            <button
+              type="button"
+              className="lve-btn lve-btn-secondary lve-btn-sm min-w-[110px]"
+              onClick={onClose}
+            >
+              <MdClose size={16} />
+              <span>Cancel</span>
+            </button>
           </div>
         </div>
       </div>
@@ -405,6 +596,7 @@ function ChequeLoggerModal({ open, onClose }: { open: boolean; onClose: () => vo
         open={companyOpen}
         onClose={() => setCompanyOpen(false)}
         onSelect={(name) => setCompanyName(name)}
+        initialName={companyName}
       />
       <InfoDialog
         open={!!confirmDelete}

@@ -432,10 +432,12 @@ function Header() {
       style={{ background: "var(--color-lve-navy)", color: "#ffffff", height: 72 }}
     >
       <div className="flex items-center gap-6 px-[48px]">
-        <div className="flex items-baseline gap-0.5 lve-livvic" style={{ fontFamily: "var(--font-sans)" }}>
-          <span className="text-[28px] font-bold leading-none text-white">LV</span>
-          <span className="text-[28px] font-bold leading-none" style={{ color: "#00b140" }}>=</span>
-        </div>
+        <img
+          src="/__mockup/images/lv-logo.png"
+          alt="LV="
+          className="h-10 w-auto block"
+          style={{ objectFit: "contain" }}
+        />
         <button
           type="button"
           className="lve-btn-ghost inline-flex items-center gap-2 text-white text-[14px] px-3 py-1 rounded-full hover:bg-white/10"
@@ -459,10 +461,12 @@ function Footer() {
       className="w-full bg-white border-t mt-auto px-[48px] py-6 flex items-center justify-between"
       style={{ borderColor: "#e3e6ea" }}
     >
-      <div className="flex items-baseline gap-0.5" style={{ fontFamily: "var(--font-sans)" }}>
-        <span className="text-[22px] font-bold leading-none" style={{ color: "var(--color-lve-navy)" }}>LV</span>
-        <span className="text-[22px] font-bold leading-none" style={{ color: "#00b140" }}>=</span>
-      </div>
+      <img
+        src="/__mockup/images/lv-logo.png"
+        alt="LV="
+        className="h-8 w-auto block"
+        style={{ objectFit: "contain" }}
+      />
       <div className="text-[12px]" style={{ color: "var(--color-lve-body)", fontFamily: "var(--font-body)" }}>
         Liverpool Victoria Financial Services Limited · County Gates, Bournemouth BH1 2NF
       </div>

@@ -478,17 +478,17 @@ export function Toolbar() {
   const [logOpen, setLogOpen] = useState(false);
 
   const buttons: { label: string; onClick?: () => void; disabled?: boolean }[] = [
-    { label: "New App" },
-    { label: "New Quote" },
-    { label: "Sim App" },
-    { label: editing ? "Save" : "Edit", onClick: () => setEditing((v) => !v) },
-    { label: "Cancel", disabled: !editing, onClick: () => setEditing(false) },
-    { label: "Search" },
+    { label: "New App", disabled: true },
+    { label: "New Quote", disabled: true },
+    { label: "Sim App", disabled: true },
+    { label: editing ? "Save" : "Edit", disabled: true },
+    { label: "Cancel", disabled: true },
+    { label: "Search", disabled: true },
   ];
-  const trailing: { label: string }[] = [
-    { label: "CRS" },
-    { label: "Reports" },
-    { label: "Company" },
+  const trailing: { label: string; disabled?: boolean }[] = [
+    { label: "CRS", disabled: true },
+    { label: "Reports", disabled: true },
+    { label: "Company", disabled: true },
   ];
 
   return (
@@ -520,7 +520,6 @@ export function Toolbar() {
               <button
                 type="button"
                 title="Log"
-                disabled={editing}
                 onClick={() => setLogOpen(true)}
                 className="lve-btn lve-btn-secondary lve-btn-sm"
               >
@@ -532,6 +531,7 @@ export function Toolbar() {
                   key={b.label}
                   type="button"
                   title={b.label}
+                  disabled={b.disabled}
                   className="lve-btn lve-btn-secondary lve-btn-sm"
                 >
                   <span>{b.label}</span>

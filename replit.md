@@ -34,7 +34,8 @@ _Describe the high-level user-facing capabilities of this app once they exist._
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- **Target framework: Angular.** The live mockup in `artifacts/mockup-sandbox` is React (the sandbox only supports React), but any code/documents/snippets I produce for this project (components, templates, styles, exports, hand-off files) must be written in Angular so they can be dropped into an Angular static site.
+- **No backend / no API calls.** Keep everything client-side so the final output can be built as a static website.
 
 ## Gotchas
 

@@ -66,7 +66,7 @@ function IconBtn({ title, onClick, disabled, icon }: IconButtonProps) {
       title={title}
       onClick={onClick}
       disabled={disabled}
-      className="lve-btn lve-btn-secondary lve-btn-sm !px-3"
+      className="lve-btn lve-btn-secondary lve-btn-sm !w-9 !h-9 !p-0 !rounded-full"
     >
       {icon}
     </button>

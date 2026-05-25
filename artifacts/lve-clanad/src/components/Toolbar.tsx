@@ -12,12 +12,12 @@ import {
   MdSearch,
   MdLogout,
   MdCheck,
-  MdNoteAdd,
-  MdRequestQuote,
-  MdScience,
+  MdAdd,
+  MdInsertDriveFile,
+  MdContentCopy,
   MdEdit,
-  MdAssessment,
-  MdDescription,
+  MdViewList,
+  MdBarChart,
   MdBusiness,
 } from "react-icons/md";
 
@@ -676,16 +676,16 @@ export function Toolbar() {
 
   type ToolbarBtn = { label: string; disabled?: boolean; Icon: ComponentType<{ size?: number }> };
   const buttons: ToolbarBtn[] = [
-    { label: "New App", disabled: true, Icon: MdNoteAdd },
-    { label: "New Quote", disabled: true, Icon: MdRequestQuote },
-    { label: "Sim App", disabled: true, Icon: MdScience },
+    { label: "New App", disabled: true, Icon: MdAdd },
+    { label: "New Quote", disabled: true, Icon: MdInsertDriveFile },
+    { label: "Sim App", disabled: true, Icon: MdContentCopy },
     { label: "Edit", disabled: true, Icon: MdEdit },
     { label: "Cancel", disabled: true, Icon: MdCancel },
     { label: "Search", disabled: true, Icon: MdSearch },
   ];
   const trailing: ToolbarBtn[] = [
-    { label: "CRS", disabled: true, Icon: MdAssessment },
-    { label: "Reports", disabled: true, Icon: MdDescription },
+    { label: "CRS", disabled: true, Icon: MdViewList },
+    { label: "Reports", disabled: true, Icon: MdBarChart },
     { label: "Company", disabled: true, Icon: MdBusiness },
   ];
 

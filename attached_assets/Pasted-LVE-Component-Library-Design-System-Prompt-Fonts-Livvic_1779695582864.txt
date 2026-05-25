@@ -1,0 +1,46 @@
+LVE Component Library — Design System Prompt
+
+Fonts: Livvic (headers, buttons, tabs, labels, nav) · Mulish (body text, inputs, table cells)
+
+Global body: zoom: 0.8, background #f0f0f0, font-smoothing antialiased
+
+Colour tokens:
+
+Primary #006cf4 · Primary hover #003578
+Navy #00263e (header bar) · Dark Navy #002f5c (panel headers, data grid)
+Secondary #04589b · Highlight #05579B · Link #005a9c
+Green #178830 (focus border) · Error #d72714
+Tab inactive bg #eaf5f8 · Page bg #f0f0f0
+Disabled bg #CCCCCC · Disabled border #ACACAC · Disabled text #979797
+Body text #3d3d3d · Border #BBBBBB
+Page shell: min-h-screen flex flex-col bg-[#f0f0f0]
+
+Header bar: bg-[#00263e] text-white py-5 px-[142px] — LV logo (h-6) + page title (Livvic 3xl font-normal) + Logout button (h-8 px-4 rounded-[30px] text-sm hover:bg-white/10)
+Menu nav bar: bg-white border-b border-[#e3e6ea] px-[142px] h-12 — Livvic 14px, menu pill buttons h-8 px-4 rounded-[30px], active bg-[#006cf4] text-white, inactive text-[#04589b] hover:bg-[#eaf5f8]
+Main content: flex-1 px-[142px] py-8
+Footer: bg-white mt-auto (logo + address)
+Buttons:
+
+Primary .lve-btn: height 44px · px-32 · rounded-[30px] · Livvic 16px · bg #006cf4 · color white · hover bg #003578
+Secondary .lve-btn-secondary: bg white · color #04589b · border 1px #04589b · font-weight 700 · hover bg #003578 text white
+Small .lve-btn-sm: height 36px · px-16 · font-size 14px
+Icon size in toolbar buttons: 18px · in section header buttons: 16px
+Disabled: bg #979797 · color white · cursor not-allowed
+Close buttons (modals): w-7 h-7 rounded-full bg-white/10 text-white hover:bg-[#d72714]
+Inputs .lve-input: height 44px · border-radius 8px · border 1px #BBBBBB · Mulish 16px · px-3 · hover border #178830 · focus border 3px #178830 · disabled bg #CCCCCC border 2px #ACACAC
+
+Tabs .lve-tab: min-width 180px · border-radius 8px 8px 0 0 · padding 16px 32px · Livvic 18px font-weight 600 · inactive bg #eaf5f8 · active bg white shadow
+
+Panels / Sections .lve-panel: bg white · border-radius 8px · border 1px #e3e6ea
+
+Header .lve-panel-header: padding 16px 24px · Livvic 18px font-weight 600 · bg var(--lve-accent, #002f5c) · color var(--lve-accent-fg, white) · rounded top 8px
+Body .lve-panel-body: padding 24px
+Modals always override accent to #002f5c (never use policy accent colour in popups)
+Data grid .lve-grid: Mulish · border-collapse separate
+
+thead th: Livvic 18px font-weight 600 · color #002f5c · border-top/bottom 3px #04589b · padding 24px 5px
+tbody td: Mulish 16px font-weight 300 · padding 12px 5px
+Even rows: bg #e7ebec34 · Hover row: bg #05579B color white
+Field labels .lve-label: Livvic 14px font-weight 500 · color #002f5c · margin-bottom 6px
+
+Scrollbar: 6px · thumb #62bda8 · hover #4ea896

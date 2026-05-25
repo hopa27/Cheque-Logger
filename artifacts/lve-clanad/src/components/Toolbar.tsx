@@ -212,7 +212,7 @@ function CompanySelectionModal({
   }
 
   return (
-    <div className="lve-root fixed inset-0 z-[65] flex items-center justify-center p-6 bg-black/20">
+    <div className="lve-root fixed inset-0 z-[65] flex items-center justify-center p-6" style={{ background: "rgba(0,0,0,0.2)" }}>
       <div className="lve-panel w-[720px] max-w-full">
         <div className="lve-panel-header">
           <span>Company Selection</span>
@@ -331,7 +331,7 @@ function InfoDialog({
   if (!open) return null;
   const width = variant === "confirm" ? 460 : 480;
   return (
-    <div className="lve-root fixed inset-0 z-[70] flex items-center justify-center p-6 bg-black/20">
+    <div className="lve-root fixed inset-0 z-[70] flex items-center justify-center p-6" style={{ background: "rgba(0,0,0,0.2)" }}>
       <div className="lve-panel" style={{ width, maxWidth: "100%" }}>
         <div className="lve-panel-header">
           <span>Information</span>
@@ -479,7 +479,7 @@ function ChequeLoggerModal({ open, onClose }: { open: boolean; onClose: () => vo
   ];
 
   return (
-    <div className="lve-root fixed inset-0 z-[60] flex items-center justify-center p-6 bg-black/20">
+    <div className="lve-root fixed inset-0 z-[60] flex items-center justify-center p-6" style={{ background: "rgba(0,0,0,0.2)" }}>
       <div className="lve-panel w-[1200px] max-w-full max-h-[92vh] flex flex-col">
         <div className="lve-panel-header">
           <span>Cheque Logger</span>

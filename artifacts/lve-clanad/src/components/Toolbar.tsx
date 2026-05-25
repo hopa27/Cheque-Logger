@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import type { ComponentType } from "react";
 import {
   MdHistory,
   MdClose,
@@ -11,6 +12,13 @@ import {
   MdSearch,
   MdLogout,
   MdCheck,
+  MdNoteAdd,
+  MdRequestQuote,
+  MdScience,
+  MdEdit,
+  MdAssessment,
+  MdDescription,
+  MdBusiness,
 } from "react-icons/md";
 
 const LOGO_SRC = `${import.meta.env.BASE_URL}images/lv-logo.png`;
@@ -666,18 +674,19 @@ function Footer() {
 export function Toolbar() {
   const [logOpen, setLogOpen] = useState(false);
 
-  const buttons: { label: string; disabled?: boolean }[] = [
-    { label: "New App", disabled: true },
-    { label: "New Quote", disabled: true },
-    { label: "Sim App", disabled: true },
-    { label: "Edit", disabled: true },
-    { label: "Cancel", disabled: true },
-    { label: "Search", disabled: true },
+  type ToolbarBtn = { label: string; disabled?: boolean; Icon: ComponentType<{ size?: number }> };
+  const buttons: ToolbarBtn[] = [
+    { label: "New App", disabled: true, Icon: MdNoteAdd },
+    { label: "New Quote", disabled: true, Icon: MdRequestQuote },
+    { label: "Sim App", disabled: true, Icon: MdScience },
+    { label: "Edit", disabled: true, Icon: MdEdit },
+    { label: "Cancel", disabled: true, Icon: MdCancel },
+    { label: "Search", disabled: true, Icon: MdSearch },
   ];
-  const trailing: { label: string; disabled?: boolean }[] = [
-    { label: "CRS", disabled: true },
-    { label: "Reports", disabled: true },
-    { label: "Company", disabled: true },
+  const trailing: ToolbarBtn[] = [
+    { label: "CRS", disabled: true, Icon: MdAssessment },
+    { label: "Reports", disabled: true, Icon: MdDescription },
+    { label: "Company", disabled: true, Icon: MdBusiness },
   ];
 
   return (
@@ -694,6 +703,7 @@ export function Toolbar() {
               disabled={b.disabled}
               className="lve-btn lve-btn-secondary lve-btn-sm"
             >
+              <b.Icon size={18} />
               <span>{b.label}</span>
             </button>
           ))}
@@ -714,6 +724,7 @@ export function Toolbar() {
               disabled={b.disabled}
               className="lve-btn lve-btn-secondary lve-btn-sm"
             >
+              <b.Icon size={18} />
               <span>{b.label}</span>
             </button>
           ))}
